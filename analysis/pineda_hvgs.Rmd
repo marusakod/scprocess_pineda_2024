@@ -1,10 +1,10 @@
 ---
 title: "HVG selection diagnostics"
 author:
-- name: Will Macnair
+- name: Will Macnair (1), Maruša Koderman (2)
   affiliation: 
-  - Neuroscience and Rare Diseases, Roche Innovation Center, Basel, Switzerland
-date: '`r format(as.Date("2026-02-28"), "%B %d, %Y")`'
+  - (1) Computational Sciences Center of Excellence, F Hoffmann-La Roche Ltd, (2) Department of Molecular Life Sciences, University of Zurich
+date: '`r format(as.Date("2026-04-03"), "%B %d, %Y")`'
 output:
   rmdformats::downcute:
     highlight: textmate
@@ -32,9 +32,9 @@ setDTthreads(n_cores)
 
 ```{r setup_input, include = FALSE}
 # input_files
-hvgs_f      = "/pstore/data/brain-sc-analysis/studies/pineda_2024/output/pineda_hvg/hvg_dt_pineda_2024_2026-02-28.csv.gz"
-empty_gs_f  = "/pstore/data/brain-sc-analysis/studies/pineda_2024/output/pineda_empties/edger_empty_genes_all_pineda_2024_2026-02-28.csv.gz"
-pb_empty_f  = "/pstore/data/brain-sc-analysis/studies/pineda_2024/output/pineda_pseudobulk/pb_empties_pineda_2024_2026-02-28.rds"
+hvgs_f      = "/pstore/data/brain-sc-analysis/projects/pineda_2024_dev-0.7/output/pineda_hvg/hvg_dt_pineda_2024_2026-04-03.csv.gz"
+empty_gs_f  = "/pstore/data/brain-sc-analysis/projects/pineda_2024_dev-0.7/output/pineda_empties/edger_empty_genes_all_pineda_2024_2026-04-03.csv.gz"
+pb_empty_f  = "/pstore/data/brain-sc-analysis/projects/pineda_2024_dev-0.7/output/pineda_pseudobulk/pb_empties_pineda_2024_2026-04-03.rds"
 ```
 
 ```{r load_hvg_data, include = FALSE}
@@ -56,7 +56,7 @@ heatmap_w   = (n_batches * unit_w + base_w) %>% min(max_w)
 ```
 
 The selection of highly variable genes is a crucial step in the integration process and in
-identifying clusters in single-cell experiments. However, contamination from ambient RNA can act as a
+identifying clusters in single cell experiments. However, contamination from ambient RNA can act as a
 significant confounding factor. This report provides plots to evaluate the influence of ambient RNA on the selection
 of highly variable genes and its potential impact on downstream analyses.
 

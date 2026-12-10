@@ -1,10 +1,10 @@
 ---
 title: "Marker genes"
 author:
-- name: Will Macnair
+- name: Will Macnair (1), Maruša Koderman (2)
   affiliation: 
-  - Neuroscience and Rare Diseases, Roche Innovation Center, Basel, Switzerland
-date: '`r format(as.Date("2026-02-28"), "%B %d, %Y")`'
+  - (1) Computational Sciences Center of Excellence, F Hoffmann-La Roche Ltd, (2) Department of Molecular Life Sciences, University of Zurich
+date: '`r format(as.Date("2026-04-03"), "%B %d, %Y")`'
 output:
   rmdformats::downcute:
     highlight: textmate
@@ -36,24 +36,22 @@ setDTthreads(n_cores)
 # define files for calculating pseudobulk marker genes
 ref_txome     = "human_2024"
 do_gsea       = as.logical("True")
-metadata_f    = "/pstore/data/brain-sc-analysis/studies/pineda_2024/data/metadata/pineda_2024_harmonized_metadata.csv"
-gtf_dt_f      = "/pstore/data/neurogenomics/resources/scdata/reference_genomes/human_2024/human_2024_genes_gtf.txt.gz"
-pb_f          = "/pstore/data/brain-sc-analysis/studies/pineda_2024/output/pineda_marker_genes/pb_pineda_2024_0.2_2026-02-28.rds"
-integration_f = "/pstore/data/brain-sc-analysis/studies/pineda_2024/output/pineda_integration/integrated_dt_pineda_2024_2026-02-28.csv.gz"
-mkrs_f        = "/pstore/data/brain-sc-analysis/studies/pineda_2024/output/pineda_marker_genes/pb_marker_genes_pineda_2024_0.2_2026-02-28.csv.gz"
-hvgs_f        = "/pstore/data/brain-sc-analysis/studies/pineda_2024/output/pineda_marker_genes/pb_hvgs_pineda_2024_0.2_2026-02-28.csv.gz"
-ambient_f     = "/pstore/data/brain-sc-analysis/studies/pineda_2024/output/pineda_empties/edger_empty_genes_all_pineda_2024_2026-02-28.csv.gz"
+metadata_f    = "/pstore/data/brain-sc-analysis/projects/pineda_2024/data/metadata/pineda_2024_harmonized_metadata.csv"
+gtf_dt_f      = "/projects/site/pred/neurogenomics/users/kodermam/scprocess_data/reference_transcriptomes/human_2024/human_2024_genes_gtf.txt.gz"
+pb_plot_data_f = "/pstore/data/brain-sc-analysis/projects/pineda_2024_dev-0.7/output/pineda_marker_genes/pb_plot_data_pineda_2024_0.2_2026-04-03.csv.gz"
+integration_f = "/pstore/data/brain-sc-analysis/projects/pineda_2024_dev-0.7/output/pineda_integration/integrated_dt_pineda_2024_2026-04-03.csv.gz"
+mkrs_f        = "/pstore/data/brain-sc-analysis/projects/pineda_2024_dev-0.7/output/pineda_marker_genes/pb_marker_genes_pineda_2024_0.2_2026-04-03.csv.gz"
+hvgs_f        = "/pstore/data/brain-sc-analysis/projects/pineda_2024_dev-0.7/output/pineda_marker_genes/pb_hvgs_pineda_2024_0.2_2026-04-03.csv.gz"
+ambient_f     = "/pstore/data/brain-sc-analysis/projects/pineda_2024_dev-0.7/output/pineda_empties/edger_empty_genes_all_pineda_2024_2026-04-03.csv.gz"
 
 # fgsea files
-fgsea_go_bp_f = "/pstore/data/brain-sc-analysis/studies/pineda_2024/output/pineda_marker_genes/fgsea_pineda_2024_0.2_go_bp_2026-02-28.csv.gz"
-fgsea_go_cc_f = "/pstore/data/brain-sc-analysis/studies/pineda_2024/output/pineda_marker_genes/fgsea_pineda_2024_0.2_go_cc_2026-02-28.csv.gz"
-fgsea_go_mf_f = "/pstore/data/brain-sc-analysis/studies/pineda_2024/output/pineda_marker_genes/fgsea_pineda_2024_0.2_go_mf_2026-02-28.csv.gz"
-fgsea_paths_f = ""
-fgsea_hlmk_f  = ""
+fgsea_go_bp_f = "/pstore/data/brain-sc-analysis/projects/pineda_2024_dev-0.7/output/pineda_marker_genes/fgsea_pineda_2024_0.2_go_bp_2026-04-03.csv.gz"
+fgsea_go_cc_f = "/pstore/data/brain-sc-analysis/projects/pineda_2024_dev-0.7/output/pineda_marker_genes/fgsea_pineda_2024_0.2_go_cc_2026-04-03.csv.gz"
+fgsea_go_mf_f = "/pstore/data/brain-sc-analysis/projects/pineda_2024_dev-0.7/output/pineda_marker_genes/fgsea_pineda_2024_0.2_go_mf_2026-04-03.csv.gz"
 
 # custom markers for heatmap
 custom_mkr_names_str = "human_brain"
-custom_mkr_paths_str = "/pstore/data/neurogenomics/resources/scdata/marker_genes/human_brain.csv"
+custom_mkr_paths_str = "/projects/site/pred/neurogenomics/users/kodermam/scprocess_data/marker_genes/human_brain.csv"
 
 if(custom_mkr_names_str != ""){
   # make list
@@ -76,7 +74,7 @@ gsea_var_sel  = "z_score"
 cl_ord        = NULL
 
 # define metadata variables for plotting
-metadata_vars = "diagnosis,diagnosis_subtype,original_tissue_annotation" %>% 
+metadata_vars = "diagnosis,sex,tissue_fine,harmonized_grade,braak_stage_ad" %>% 
   str_split(pattern = ",") %>% unlist()
 if (all(metadata_vars == ""))
   metadata_vars = NULL
@@ -103,16 +101,14 @@ biotypes_dt   = load_gene_biotypes(gtf_dt_f)
 ```
 
 ```{r load_cpms, include = FALSE}
-cpms_dt     = readRDS(pb_f) %>% 
-  make_logcpms_all_rmd("sample_id", lib_size_method = "edger", 
-    min_cells = min_cells, n_cores = n_cores) %>% 
+cpms_dt = fread(pb_plot_data_f) %>%
   merge(biotypes_dt[, .(gene_id, gene_type)], by = "gene_id")
 ```
 
 ```{r load_hvgs, include = FALSE}
 hvgs_dt     = fread(hvgs_f) %>% 
   .[ str_detect(gene_type, not_ok_re, negate = TRUE) ] %>% 
-  .[ order(-vst_var) ]
+  .[ order(-logcpm_var) ]
 top_hvgs =  hvgs_dt[ 1:50 ] %>% .[, geneset := "HVGs" ]
 ```
 
@@ -158,8 +154,7 @@ top_min_dt  = mkrs_dt[ str_detect(gene_type, not_ok_re, negate = TRUE) ] %>%
 
 ```{r calc_gsea_pb, include = FALSE}
 # do GSEA
-fgsea_fs      = c(fgsea_go_bp_f, fgsea_go_cc_f, fgsea_go_mf_f, fgsea_paths_f, fgsea_hlmk_f) %>% 
-  setNames(c("go_bp", "go_cc", "go_mf", "paths", "hlmk"))
+fgsea_fs      = c(fgsea_go_bp_f, fgsea_go_cc_f, fgsea_go_mf_f) %>% setNames(c("go_bp", "go_cc", "go_mf"))
 
 # load fgsea results
 gsea_ls       = lapply(fgsea_fs, function(f) if(file.exists(f)) {fread(f)} else {return(NULL)}) %>% setNames(names(fgsea_fs))
@@ -167,7 +162,7 @@ gsea_ls       = lapply(fgsea_fs, function(f) if(file.exists(f)) {fread(f)} else 
 
 ```{r plot_setup, include = FALSE}
 do_metadata   = length(metadata_vars) > 0
-do_gsea       = (ref_txome %in% c('human_2024', 'human_2020', 'mouse_2024', 'mouse_2020')) & do_gsea
+do_gsea       = (ref_txome %in% c('human_2024', 'human_2020', 'mouse_2024', 'mouse_2020', 'human_v1', 'mouse_v1', 'human_v2', 'mouse_v2')) & do_gsea
 ```
 
 ## Clusters over UMAP{.tabset}
@@ -185,7 +180,7 @@ print(g)
 ```
 
 ## Cluster splits by metadata variables
-For each cluster the proportion of cells coming from samples associated with specific values of diagnosis, diagnosis_subtype and original_tissue_annotation is shown.
+For each cluster the proportion of cells coming from samples associated with specific values of diagnosis, sex, tissue_fine, harmonized_grade and braak_stage_ad is shown.
 
 ```{r plot_clusters_by_metadata, eval = do_metadata, include=do_metadata, fig.height = (2*length(metadata_vars)) + 1, fig.width = 8, results = "asis"}
 
@@ -207,10 +202,7 @@ for (meta_var in metadata_vars) {
 
 ## Marker genes
 
-To identify marker genes for each cluster, pseudobulk counts are generated by aggregating the expression values of cells
-within a specific cluster for each sample. Similarly, pseudobulk counts are generated for the remaining clusters
-by aggregating expression values separately for each sample. The resulting pseudobulk values for the target cluster
-are then compared to those of the remaining clusters using `edgeR`.
+To identify marker genes for each cluster, pseudobulk counts are generated by aggregating the expression values of cells within a specific cluster for each sample. Similarly, pseudobulk counts are generated for the remaining clusters by aggregating expression values separately for each sample. The resulting pseudobulk values for the target cluster are then compared to those of the remaining clusters using `edgeR`.
 
 ### Heatmaps of marker genes{.tabset}
 
@@ -232,8 +224,7 @@ for (nn in names(mkrs_ls)) {
 
 ### Highly variable genes{.tabset}
 
-Normalized pseudobulk expression values for top 100 highly variable genes are shown 
-for each cluster, in descending order of variance (variance calculated using `DESeq2::vst`).
+Pseudobulk log-CPM expression values (TMM-normalised) for the top 100 highly variable genes are shown for each cluster.
 
 ```{r plot_hvgs_pb_int, fig.height = 8, fig.width = 8, results = "asis"}
 n_pages = 10
@@ -249,8 +240,7 @@ for (i in seq(1, n_pages * per_p, by = per_p)) {
 
 ### Top marker genes{.tabset}
 
-Normalized pseudobulk expression values of top 10 marker genes with FDR < 0.05 
-and a minimum expression of `r min_cpm_mkr` CPM are shown for each cluster.
+Normalized pseudobulk expression values of top 10 marker genes with FDR < 0.05 and a minimum expression of `r min_cpm_mkr` CPM are shown for each cluster.
 
 ```{r plot_top_markers_pb_min, fig.height = 8, fig.width = 8, results = "asis"}
 for (sel_cl in cl_ord) {
@@ -263,7 +253,7 @@ for (sel_cl in cl_ord) {
 ## GSEA characterisation of clusters{.tabset}
 Gene Set Enrichment Analysis (GSEA) was performed on marker genes for each cluster, using log fold change as the ranking variable. The top 10 pathways, grouped into five categories and selected based on a significance threshold of 0.05, are displayed for each cluster.
 
-```{r plot_gsea_results_pb, eval = do_gsea, include=do_gsea, fig.height = 12, fig.width = 8, results = "asis"}
+```{r plot_gsea_results_pb, eval = do_gsea, include = do_gsea, fig.height = 12, fig.width = 8, results = "asis"}
 for (p in names(gsea_ls)) {
   if (is.null(gsea_ls[[p]]))
     next

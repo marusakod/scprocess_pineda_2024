@@ -1,7 +1,7 @@
-name: "Pineda 2024"
+name: "pineda_2024_dev-0.7"
 output_dir: ../public
 navbar:
-  title: "Pineda 2024"
+  title: "pineda_2024_dev-0.7"
 output:
   rmdformats::downcute:
     highlight: textmate
