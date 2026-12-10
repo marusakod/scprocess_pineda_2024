@@ -39,26 +39,20 @@ mito_labs   = c("0.01%", "0.1%", "1%", "10%", "50%", "90%", "99%", "99.9%")
 splice_brks = c(1e-4, 1e-3, 1e-2, 0.10, 0.50, 0.90, 0.99, 0.999) %>% qlogis
 splice_labs = c("0.01%", "0.1%", "1%", "10%", "50%", "90%", "99%", "99.9%")
 
-main_qc <- function(run_name, metadata_f, cuts_f, amb_yaml_f, run_stats_f, demux_f, 
-  gtf_dt_f, ambient_method, sce_fs_str, all_batches_str, rowdata_f, dbl_f, qc_f,
-  coldata_f, mito_str, exclude_mito, hard_min_counts, hard_min_feats, hard_max_mito,
-  run_var = "sample_id", demux_type = "none", batch_var = "sample_id", dbl_min_feats = 100, 
-  dbl_min_cells = 100) {
+# Doublet identification for one run: loads the counts, adds annotations and metadata, runs
+# scDblFinder, and saves the doublet tables, the row data and the table of all cells with their
+# QC measures and doublet calls (coldata_dbl_f). Does not use the QC thresholds, so changing them
+# does not rerun this step; filter_qc_one_run applies them to coldata_dbl_f.
+main_doublet_id <- function(run_name, metadata_f, amb_yaml_f, run_stats_f, demux_f,
+  gtf_dt_f, ambient_method, rowdata_f, dbl_f, dbl_artificial_f, dbl_summary_f, coldata_dbl_f,
+  mito_str, exclude_mito, run_var = "sample_id", demux_type = "none", dbl_min_feats = 100,
+  dbl_min_cells = 100, dbl_dbr_sd = NULL, dbl_clusters = NULL, dbl_min_counts = 0) {
   # check inputs
   exclude_mito  = as.logical(exclude_mito)
 
-  # split output files and check if ok
-  all_batches = str_split(all_batches_str, pattern = ',') %>% unlist()
-  sce_fs_ls   = str_split(sce_fs_str, pattern = ',') %>% unlist()
-  sce_fs_dirs = lapply(sce_fs_ls, FUN = dirname)
-  assert_that(all(sapply(sce_fs_dirs, dir.exists)))
-  assert_that(length(all_batches) == length(sce_fs_ls))
-  assert_that(all(str_detect(sce_fs_ls, all_batches)))
-  sce_fs_ls   = sce_fs_ls %>% setNames(all_batches)
-  
   # check whether to exclude bc of cellbender
   exc_by_cb   = .was_excluded_by_cellbender(ambient_method, run_stats_f, run_var, run_name,
-    sce_fs_ls, dbl_f, qc_f, rowdata_f, coldata_f)
+    dbl_f, dbl_artificial_f, dbl_summary_f, rowdata_f, coldata_dbl_f)
   if (exc_by_cb)
     return(NULL)
 
@@ -79,7 +73,7 @@ main_qc <- function(run_name, metadata_f, cuts_f, amb_yaml_f, run_stats_f, demux
 
   # add metadata
   message('  adding metadata')
-  if (demux_type == "none") {
+  if (demux_type %in% c("none", "flex", "ocm")) {
     sce         = sce %>% .add_metadata(metadata_f)
   } else {
     sce         = sce %>% .add_demux_metadata(metadata_f, demux_f, demux_type)
@@ -87,48 +81,76 @@ main_qc <- function(run_name, metadata_f, cuts_f, amb_yaml_f, run_stats_f, demux
 
   # do doublet calcs
   message('  starting doublet detection')
-  dbl_dt      = .run_scdblfinder(sce, run_name, run_var, ambient_method, dbl_f)
-  
+  dbl_dt      = .run_scdblfinder(
+    sce, run_name, run_var, ambient_method, dbl_f, dbl_artificial_f,
+    dbl_summary_f, min_feats = dbl_min_feats, min_cells = dbl_min_cells,
+    dbl_dbr_sd = dbl_dbr_sd, dbl_clusters = dbl_clusters, min_counts = dbl_min_counts)
+
   # add doublet info to coldata
   message('  adding doublet info to column data')
   sce         = .add_dbl_info(sce, dbl_dt, run_var, demux_type)
 
   # save rowdata
   rd          = rowData(sce) %>% as.data.table()
-  
+
   message('  saving row data')
   fwrite(rd, file = rowdata_f)
-  
-  # do qc filtering, save table with qc for all singlets, coldata for all cells, get sce object with only singlets that pass qc
+
+  # save the table of all cells: this is all that filtering needs, not the counts
+  message('  saving column data with doublet calls')
+  coldata_dt  = colData(sce) %>% as.data.table()
+  fwrite(coldata_dt, file = coldata_dbl_f, scipen = 50)
+
+  message('done!')
+
+  return(NULL)
+}
+
+# QC filtering for one run: applies the per-sample thresholds (cuts_f) and the hard limits to the
+# table of all cells with doublet calls (coldata_dbl_f, from main_doublet_id), and saves the QC
+# table for all singlets (qc_f) and the cell table with a 'keep' column (coldata_f).
+main_filter_qc <- function(run_name, cuts_f, coldata_dbl_f, qc_f, coldata_f,
+  hard_min_counts, hard_min_feats, hard_max_mito, run_var = "sample_id", demux_type = "none",
+  batch_var = "sample_id") {
+  # a run excluded by cellbender has an empty cell table: save empty results
+  if (file.size(coldata_dbl_f) == 0) {
+    message('  run ', run_name, ' has no cells table (excluded). Saving empty results files')
+    file.create(qc_f)
+    file.create(coldata_f)
+    message('done!')
+    return(NULL)
+  }
+
+  message('  loading cells table')
+  coldata_in  = fread(coldata_dbl_f)
+
+  # do qc filtering, save table with qc for all singlets, coldata for all cells
   message('  filtering cells')
-  tmp_ls      = .filter_qc(sce, cuts_f, batch_var, run_var, demux_type, hard_min_counts, hard_min_feats, hard_max_mito)
+  tmp_ls      = .filter_qc(coldata_in, cuts_f, batch_var, run_var, demux_type, hard_min_counts, hard_min_feats, hard_max_mito)
 
   message('  saving column and qc data')
   fwrite(tmp_ls$coldata_dt, file = coldata_f)
   fwrite(tmp_ls$qc_all, file = qc_f)
 
- 
   message('done!')
-   
+
   return(NULL)
 }
 
 .was_excluded_by_cellbender <- function(ambient_method, run_stats_f, run_var, run_name,
-  sce_fs_ls, dbl_f, qc_f, rowdata_f, coldata_f) {
+  dbl_f, dbl_artificial_f, dbl_summary_f, rowdata_f, coldata_dbl_f) {
   exc_by_cb   = FALSE
   if (ambient_method == 'cellbender') {
-    # loading file with bad bender samples
     message('  loading cellbender sample stats file')
-    run_stats_df  = fread(run_stats_f) 
+    run_stats_df  = fread(run_stats_f)
     exc_by_cb     = unique(run_stats_df[get(run_var) == run_name, bad_run])
     if (exc_by_cb) {
       message('  run ', run_name, ' has been excluded. Saving empty results file')
-      lapply(sce_fs_ls, file.create)
-      # file.create(dimred_f)
       file.create(dbl_f)
-      file.create(qc_f)
+      file.create(dbl_artificial_f)
+      file.create(dbl_summary_f)
       file.create(rowdata_f)
-      file.create(coldata_f)
+      file.create(coldata_dbl_f)
       message('done!')
     }
   }
@@ -310,7 +332,11 @@ main_qc <- function(run_name, metadata_f, cuts_f, amb_yaml_f, run_stats_f, demux
         new = c("demux_class", "hto_id")
       )
 
+    valid_hto_pools = unique(metadata_all[, .(hto_id, pool_id)])
+
     coldata_out = hto_coldata %>%
+      # flag cells with hto_id not valid for their pool
+      .[, valid_hto := interaction(hto_id, pool_id) %in% interaction(valid_hto_pools$hto_id, valid_hto_pools$pool_id)] %>%
       # merge with sample metadata
       merge(metadata_all, by = c("hto_id", "pool_id"), all.x = TRUE) %>%
       # merge with rest of sce metadata
@@ -370,17 +396,59 @@ main_qc <- function(run_name, metadata_f, cuts_f, amb_yaml_f, run_stats_f, demux
   return(sce)
 }
 
+# scDblFinder 1.27.12 and 1.27.13 can remove artificial-doublet rows after its first
+# training iteration without updating the predictor matrix. Align by cell ID
+# whenever that exact upstream filtering statement is present. The namespace
+# change is confined to this call and restored even if fitting fails.
+.call_scdblfinder <- function(args) {
+  ns = asNamespace('scDblFinder')
+  original = get('.scDblscore', envir = ns)
+  target = quote(d <- .filterUnrecognizableDoublets(d))
+  replacement = quote({
+    d <- .filterUnrecognizableDoublets(d)
+    training_rows <- match(rownames(d), rownames(preds))
+    stopifnot(!is.null(rownames(d)), !is.null(rownames(preds)),
+      !anyDuplicated(rownames(d)), !anyDuplicated(rownames(preds)),
+      !anyNA(training_rows))
+    preds <- preds[training_rows, , drop = FALSE]
+  })
+  changed = FALSE
+  align_rows = function(node) {
+    if (identical(node, target)) {
+      changed <<- TRUE
+      return(replacement)
+    }
+    if (is.call(node)) return(as.call(lapply(as.list(node), align_rows)))
+    node
+  }
+  patched = original
+  body(patched) = align_rows(body(original))
+  if (changed) {
+    message('  applying scDblFinder artificial-row alignment compatibility fix')
+    assignInNamespace('.scDblscore', patched, ns = 'scDblFinder')
+    on.exit(assignInNamespace('.scDblscore', original, ns = 'scDblFinder'))
+  }
+  withCallingHandlers(do.call(scDblFinder, args), warning = function(w) {
+    if (grepl('A training iteration failed', conditionMessage(w), fixed = TRUE))
+      stop('scDblFinder training failed; refusing fallback scores: ',
+        conditionMessage(w), call. = FALSE)
+  })
+}
+
 .run_scdblfinder <- function(sce, run_name, run_var = 'sample_id', ambient_method,
-  dbl_f, min_feats = 100, min_cells = 100) {
+  dbl_f, dbl_artificial_f, dbl_summary_f, min_feats = 100, min_cells = 100,
+  dbl_dbr_sd = NULL, dbl_clusters = NULL, min_counts = 0) {
   # subset to just this sample
   run_idx     = sce[[run_var]] == run_name
   sce         = sce[, run_idx ]
     
-  # exclude tiny cells
-  message('  filtering out cells with low counts')
-  # assert_that( 'detected' %in% colnames(colData(sce)) )
-  detected    = colSums(counts(sce) > 0)
-  keep_idx    = sce$detected >= min_feats
+  # Feature and UMI limits are independent. Count the actual input matrix,
+  # after its configured rRNA/mitochondrial gene removal, as scDblFinder does.
+  message('  filtering doublet inputs by detected features and UMIs')
+  stopifnot(length(min_counts) == 1L, is.finite(min_counts), min_counts >= 0)
+  n_before_filter = ncol(sce)
+  keep_idx = sce$detected >= min_feats
+  if (min_counts > 0) keep_idx = keep_idx & Matrix::colSums(counts(sce)) >= min_counts
   assert_that( sum(keep_idx) >= min_cells, msg = "insufficient cells to run scDblFinder :(")
   message(sprintf('    keeping %d / %d cells (%.0f%%)',
     sum(keep_idx), length(keep_idx), 100 * sum(keep_idx) / length(keep_idx)))
@@ -388,10 +456,29 @@ main_qc <- function(run_name, metadata_f, cuts_f, amb_yaml_f, run_stats_f, demux
     
   # run scDblFinder
   message('  running scDblFinder')
-  dbl_dt      = scDblFinder(sce, returnType = 'table', multiSampleMode = 'singleModel', 
-      verbose = FALSE ) %>% as.data.table(keep.rownames = 'cell_id') %>%
-    .[, (run_var) := run_name ] %>% setcolorder(run_var) %>%
-    .[ type == 'real' ] %>% setnames("class", "scdbl_class")
+  scdbl_args = list(
+    sce = sce,
+    returnType = 'table',
+    multiSampleMode = 'singleModel',
+    verbose = FALSE)
+  if (!is.null(dbl_dbr_sd))
+    scdbl_args$dbr.sd = dbl_dbr_sd
+  if (!is.null(dbl_clusters))
+    scdbl_args$clusters = dbl_clusters
+
+  dbl_all = .call_scdblfinder(scdbl_args)
+  dbl_threshold = S4Vectors::metadata(dbl_all)$scDblFinder.threshold
+  assert_that(length(dbl_threshold) == 1L, is.finite(dbl_threshold))
+
+  dbl_all_dt = dbl_all %>% as.data.frame() %>%
+    as.data.table(keep.rownames = 'cell_id') %>%
+    .[, (run_var) := run_name ] %>% setcolorder(run_var)
+  if ('class' %in% names(dbl_all_dt))
+    setnames(dbl_all_dt, 'class', 'scdbl_class')
+
+  dbl_dt = dbl_all_dt[type == 'real']
+  dbl_artificial_dt = dbl_all_dt[type == 'doublet']
+  assert_that(nrow(dbl_dt) > 0L, nrow(dbl_artificial_dt) > 0L)
   
   # check if class is available from demultiplexing
   if ('demux_class' %in% colnames(colData(sce))) {
@@ -411,7 +498,24 @@ main_qc <- function(run_name, metadata_f, cuts_f, amb_yaml_f, run_stats_f, demux
   # save
   assert_that( all(dbl_dt$cell_id == colnames(sce)) )
   message('  saving results')
-  fwrite(dbl_dt, file = dbl_f)   
+  fwrite(dbl_dt, file = dbl_f)
+  fwrite(dbl_artificial_dt, file = dbl_artificial_f)
+
+  dbl_summary_dt = data.table(
+    run_id = run_name,
+    n_real = nrow(dbl_dt),
+    n_before_input_filter = n_before_filter,
+    dbl_min_feats = min_feats,
+    dbl_min_counts = min_counts,
+    n_artificial = nrow(dbl_artificial_dt),
+    n_called_doublet = sum(dbl_dt$scdbl_class == 'doublet'),
+    pct_called_doublet = 100 * mean(dbl_dt$scdbl_class == 'doublet'),
+    calling_threshold = as.numeric(dbl_threshold),
+    dbl_dbr_sd = if (is.null(dbl_dbr_sd)) NA_real_ else as.numeric(dbl_dbr_sd),
+    dbl_clusters = if (is.null(dbl_clusters)) NA else as.logical(dbl_clusters),
+    scDblFinder_version = as.character(packageVersion('scDblFinder')))
+  setnames(dbl_summary_dt, 'run_id', run_var)
+  fwrite(dbl_summary_dt, file = dbl_summary_f)
 
   message('done!')
     
@@ -423,8 +527,8 @@ main_qc <- function(run_name, metadata_f, cuts_f, amb_yaml_f, run_stats_f, demux
   coldata_in    = colData(sce) %>% as.data.frame() %>% as.data.table
   missing_cells = setdiff(coldata_in$cell_id, dbl_dt$cell_id)
   
-  # define columns we need  
-  if (demux_type == "none") {
+  # define columns we need
+  if (demux_type %in% c("none", "flex", "ocm")) {
     keep_cols     = c("cell_id", sample_var, "scdbl_class")
     by_cols       = c("cell_id", sample_var)
   } else {
@@ -468,15 +572,19 @@ main_qc <- function(run_name, metadata_f, cuts_f, amb_yaml_f, run_stats_f, demux
   return(dimred_dt)
 }
 
-.filter_qc <- function(sce, cuts_f, batch_var, run_var, demux_type, hard_min_counts, hard_min_feats, hard_max_mito) {
-  # store initial coldata
-  coldata_in  = colData(sce) %>% as.data.table()
+.filter_qc <- function(coldata_in, cuts_f, batch_var, run_var, demux_type, hard_min_counts, hard_min_feats, hard_max_mito) {
   cuts_dt     = fread(cuts_f)
   
   # restrict to singlets
-  if (demux_type == "none") {
+  if (demux_type %in% c("none", "flex", "ocm")) {
     keep_idx    = coldata_in$scdbl_class == 'singlet'
-  } else {
+  } else if (demux_type == "hto") {
+    if (batch_var == "sample_id") {
+      keep_idx    = (coldata_in$scdbl_class == 'singlet') & (coldata_in$demux_class == 'singlet') & (coldata_in$valid_hto == TRUE)
+    } else if (batch_var == "pool_id") {
+      keep_idx    = coldata_in$scdbl_class == 'singlet'
+    }
+  } else if (demux_type == "custom") {
     if (batch_var == "sample_id") {
       keep_idx    = (coldata_in$scdbl_class == 'singlet') & (coldata_in$demux_class == 'singlet')
     } else if (batch_var == "pool_id") {
@@ -502,7 +610,9 @@ main_qc <- function(run_name, metadata_f, cuts_f, amb_yaml_f, run_stats_f, demux
   keep_dt     = qc_dt %>%
     merge(cuts_dt, by = batch_var) %>% 
     .[ log_counts     >= log10(min_counts)] %>%
+    .[ is.na(max_counts) | log_counts <= log10(max_counts)] %>%
     .[ log_feats      >= log10(min_feats)] %>%
+    .[ is.na(max_feats) | log_feats <= log10(max_feats)] %>%
     .[ logit_mito     > qlogis(min_mito)] %>%
     .[ logit_mito     < qlogis(max_mito)] %>%
     .[ logit_spliced  > qlogis(min_splice)] %>%
@@ -574,7 +684,9 @@ make_cuts_dt <- function(cuts_f, batch_var, b_lvls) {
     .[, .(
       batch_var         = get(batch_var), 
       log_counts_min    = log10(min_counts), 
+      log_counts_max    = log10(max_counts),
       log_feats_min     = log10(min_feats), 
+      log_feats_max     = log10(max_feats),
       logit_mito_min    = qlogis(min_mito), 
       logit_mito_max    = qlogis(max_mito), 
       logit_spliced_min = qlogis(min_splice), 
@@ -642,14 +754,17 @@ plot_qc_ranges_marginals <- function(qc_input, b_lvls, qc_names, qc_lu, cuts_dt,
     .[, batch_var := factor(batch_var, levels = rev(b_lvls)) ]
 
   # make plot of n_cells by sample
-  g_n = ggplot() +
-    geom_rect( data = hlines_dt[ qc_var == "n_cells" ],
+  n_hlines_dt = hlines_dt[ qc_var == "n_cells" ]
+  g_n = ggplot()
+  if (nrow(n_hlines_dt) > 0) {
+    g_n = g_n + geom_rect( data = n_hlines_dt,
       aes(
         xmin = as.integer(batch_var) - 0.4, xmax = as.integer(batch_var) + 0.4, 
         ymin = min, ymax = max
       ),
-      fill = 'grey80', colour = NA, alpha = 0.2 ) +
-    geom_point( data = n_dt, aes( y = value, x = as.integer(batch_var) ),
+      fill = 'grey80', colour = NA, alpha = 0.2 )
+  }
+  g_n = g_n + geom_point( data = n_dt, aes( y = value, x = as.integer(batch_var) ),
       size = 4, shape = 21, fill = 'grey40') +
     scale_x_continuous( breaks = seq.int(length(b_lvls)), labels = rev(b_lvls) ) +
     facet_grid( . ~ var, scales = 'free', space = 'free_y' ) +
@@ -664,14 +779,17 @@ plot_qc_ranges_marginals <- function(qc_input, b_lvls, qc_names, qc_lu, cuts_dt,
     labs( y = NULL, x = batch_var )
 
   # make plots of qc metrics by sample
-  g_violin = ggplot() +
-    geom_rect( data = hlines_dt[ qc_var != "n_cells" ], 
+  qc_hlines_dt = hlines_dt[ qc_var != "n_cells" ]
+  g_violin = ggplot()
+  if (nrow(qc_hlines_dt) > 0) {
+    g_violin = g_violin + geom_rect( data = qc_hlines_dt,
       aes(
         xmin = as.integer(batch_var) - 0.4, xmax = as.integer(batch_var) + 0.4, 
         ymin = min, ymax = max
       ),
-      fill = 'grey80', colour = NA, alpha = 0.2 ) +
-    geom_violin( data = qc_melt[ !is.na(qc_val) ],
+      fill = 'grey80', colour = NA, alpha = 0.2 )
+  }
+  g_violin = g_violin + geom_violin( data = qc_melt[ !is.na(qc_val) ],
       aes( x = batch_var, y = qc_val ), colour = NA, fill = 'grey40',
       kernel = 'rectangular', adjust = 0.1, scale = 'width', width = 0.8) +
     # geom_hline( data = hlines_dt, aes( yintercept = cut_point ),
@@ -1461,16 +1579,16 @@ make_qc_dt <- function(qc_df, batch_var = 'sample_id', run_var = "sample_id",
     qc_dt[, splice_ratio  := log2( (qc_df$total_spliced + 1) / (qc_df$total_unspliced + 1) ) ]
 
   } else {
-    stop("logit_mito requested but required variables not present")
+    stop("splice_ratio requested but required variables not present")
 
   }
 
   # do some checks
   assert_that( "splice_ratio" %in% names(qc_dt) )
-  assert_that( !any(is.na(qc_dt$logit_mito)),
-               msg = "some logit_mito values are NA")
-  assert_that( !any(is.infinite(qc_dt$logit_mito)),
-               msg = "some logit_mito values are infinite")
+  assert_that( !any(is.na(qc_dt$splice_ratio)),
+               msg = "some splice_ratio values are NA")
+  assert_that( !any(is.infinite(qc_dt$splice_ratio)),
+               msg = "some splice_ratio values are infinite")
 
   return(qc_dt)
 }
@@ -1493,8 +1611,8 @@ list_known_metrics <- function() {
   for (v in to_add) {
     assert_that( v %in% names(qc_df), msg = paste0(v, " missing from qc_df"))
     set(qc_dt, i = NULL, v, qc_df[[v]])
-    assert_that( !any(is.na(qc_dt$v)), msg = paste0("NA values for ", v))
-    assert_that( !any(is.infinite(qc_dt$v)), msg = paste0("infinite values for ", v))
+    assert_that( !any(is.na(qc_dt[[v]])), msg = paste0("NA values for ", v))
+    assert_that( !any(is.infinite(qc_dt[[v]])), msg = paste0("infinite values for ", v))
   }
 
   return(qc_dt)
@@ -1679,4 +1797,267 @@ plot_upset_of_exclusions <- function(qc_tmp, qc_names, qc_lu, cuts_dt) {
   # plot upset
   return(upset(upset_dt, sets = colnames(upset_dt)[-1], order.by = 'freq',
     mb.ratio = c(1 - mat_prop, mat_prop), sets.bar.color = row_cols))
+}
+
+
+# Doublet identification report: load the scDblFinder diagnostics of all runs, check
+# them, and plot the scores, thresholds and score distributions for the QC report.
+load_doublet_id_data <- function(real_f, artificial_f, summary_f, run_var) {
+  real = fread(real_f)
+  artificial = fread(artificial_f)
+  summary = fread(summary_f)
+
+  required_real = c(run_var, 'cell_id', 'type', 'score', 'scdbl_class')
+  required_artificial = c(run_var, 'cell_id', 'type', 'score')
+  required_summary = c(
+    run_var, 'n_real', 'n_artificial', 'n_called_doublet',
+    'pct_called_doublet', 'calling_threshold', 'dbl_dbr_sd',
+    'dbl_clusters', 'scDblFinder_version')
+  missing_real = setdiff(required_real, names(real))
+  missing_artificial = setdiff(required_artificial, names(artificial))
+  missing_summary = setdiff(required_summary, names(summary))
+  if (length(missing_real))
+    stop('Real-cell diagnostics lack: ', paste(missing_real, collapse = ', '))
+  if (length(missing_artificial))
+    stop('Artificial-doublet diagnostics lack: ',
+      paste(missing_artificial, collapse = ', '))
+  if (length(missing_summary))
+    stop('Doublet summaries lack: ', paste(missing_summary, collapse = ', '))
+  if (any(real$type != 'real') || any(artificial$type != 'doublet'))
+    stop('Unexpected scDblFinder type values in diagnostic files')
+  if (any(!is.finite(real$score)) || any(!is.finite(artificial$score)) ||
+      any(real$score < 0 | real$score > 1) ||
+      any(artificial$score < 0 | artificial$score > 1))
+    stop('scDblFinder scores must be finite and between zero and one')
+  # Complete current diagnostics are required; empty placeholder tables cannot
+  # reconstruct the artificial scores or thresholds from an older run.
+  if (!nrow(summary) || any(summary$n_real <= 0) || any(summary$n_artificial <= 0) ||
+      any(!is.finite(summary$calling_threshold)) ||
+      any(summary$calling_threshold < 0 | summary$calling_threshold > 1) ||
+      !setequal(real[[run_var]], summary[[run_var]]) ||
+      !setequal(artificial[[run_var]], summary[[run_var]]))
+    stop('Incomplete doublet diagnostics; rerun QC before rendering this report.')
+  if (anyDuplicated(summary[[run_var]]))
+    stop('Doublet summary has more than one row per ', run_var)
+
+  # Use a common plotting column while preserving the original run variable in tables.
+  setnames(real, run_var, 'run_id')
+  setnames(artificial, run_var, 'run_id')
+  setnames(summary, run_var, 'run_id')
+  high_score = real[, .(n_score_gt_0_5 = sum(score > 0.5)), by = run_id]
+  summary = merge(summary, high_score, by = 'run_id', all.x = TRUE)
+  summary[is.na(n_score_gt_0_5), n_score_gt_0_5 := 0L]
+  summary[, pct_score_gt_0_5 := 100 * n_score_gt_0_5 / n_real]
+  mean_score = real[, .(mean_score = mean(score)), by = run_id]
+  summary = merge(summary, mean_score, by = 'run_id', all.x = TRUE)
+
+  run_levels = summary[order(-pct_called_doublet, run_id), run_id]
+  real[, run_id := factor(run_id, levels = run_levels)]
+  artificial[, run_id := factor(run_id, levels = run_levels)]
+  summary[, run_id := factor(run_id, levels = run_levels)]
+
+  list(
+    real = real,
+    artificial = artificial,
+    summary = summary,
+    run_levels = run_levels,
+    run_var = run_var)
+}
+
+doublet_summary_table <- function(x) {
+  summary_table = x$summary[, .(
+    run_id = as.character(run_id),
+    real_cells = n_real,
+    artificial_doublets = n_artificial,
+    called_doublets = n_called_doublet,
+    called_doublets_pct = pct_called_doublet,
+    score_gt_0.5_pct = pct_score_gt_0_5,
+    threshold = calling_threshold,
+    mean_score)]
+  setnames(summary_table, 'run_id', x$run_var)
+  summary_table
+}
+
+plot_doublet_overview <- function(x) {
+  regression_dt = fit_doublet_median_regression(x$summary)
+  ggplot(x$summary, aes(x = n_real, y = pct_called_doublet)) +
+    geom_line(
+      data = regression_dt,
+      aes(x = n_real, y = fitted_pct),
+      inherit.aes = FALSE, colour = 'grey25', linewidth = 0.6) +
+    geom_point(colour = 'grey45', alpha = 0.8, size = 2) +
+    scale_x_continuous(
+      breaks = pretty_breaks(), labels = compact_count_labels) +
+    scale_y_continuous(
+      limits = c(0, NA), breaks = pretty_breaks(), labels = label_percent(scale = 1),
+      expand = expansion(mult = c(0, 0.05))) +
+    labs(
+      x = 'Eligible real cells', y = 'Cells called as doublets',
+      caption = paste(
+        'Eligible cells passed UMI and feature filters before scDblFinder scoring.',
+        'Solid line shows the median quantile regression.')) +
+    theme_classic() +
+    theme(plot.caption = element_text(colour = 'grey40', size = 8, hjust = 1))
+}
+
+fit_doublet_median_regression <- function(summary_dt) {
+  if (nrow(summary_dt) < 2L || uniqueN(summary_dt$n_real) < 2L)
+    stop('At least two distinct eligible-cell counts are required for quantile regression')
+  prediction_dt = data.table(
+    n_real = seq(min(summary_dt$n_real), max(summary_dt$n_real), length.out = 100L))
+  fit = quantreg::rq(
+    pct_called_doublet ~ n_real, tau = 0.5, data = summary_dt)
+  prediction_dt[, fitted_pct := as.numeric(predict(fit, newdata = prediction_dt))]
+  prediction_dt
+}
+
+plot_doublet_thresholds <- function(x) {
+  ggplot(x$summary, aes(
+      x = calling_threshold, y = pct_called_doublet)) +
+    geom_point(colour = 'grey45', alpha = 0.8, size = 2) +
+    scale_x_continuous(breaks = pretty_breaks()) +
+    scale_y_continuous(
+      limits = c(0, NA), breaks = pretty_breaks(),
+      labels = label_percent(scale = 1),
+      expand = expansion(mult = c(0, 0.05))) +
+    labs(
+      x = 'scDblFinder calling threshold',
+      y = '% of cells called as doublets') +
+    theme_classic()
+}
+
+compact_count_labels <- function(x) {
+  labels = label_comma()(x)
+  use_thousands = is.finite(x) & abs(x) >= 1000
+  scaled = sprintf('%.1f', x[use_thousands] / 1000)
+  scaled = sub('\\.0$', '', scaled)
+  labels[use_thousands] = paste0(scaled, 'k')
+  labels
+}
+
+plot_doublet_histograms <- function(x, runs, log_y = FALSE, binwidth = 0.02) {
+  plot_dt = x$real[run_id %in% runs]
+  threshold_dt = x$summary[run_id %in% runs]
+  p = ggplot(plot_dt, aes(x = score)) +
+    geom_histogram(
+      binwidth = binwidth, boundary = 0, closed = 'left',
+      fill = 'grey55', colour = 'white', linewidth = 0.15) +
+    geom_vline(
+      data = threshold_dt, aes(xintercept = calling_threshold),
+      colour = '#B2182B', linetype = 'dashed', linewidth = 0.4) +
+    facet_wrap(vars(run_id), ncol = 4, scales = 'free_y') +
+    scale_x_continuous(limits = c(0, 1), breaks = pretty_breaks()) +
+    labs(
+      x = 'scDblFinder score', y = 'Real cells',
+      caption = 'Dashed lines show the scDblFinder calling threshold.') +
+    theme_classic() +
+    theme(
+      strip.background = element_rect(fill = 'white', colour = 'grey75'),
+      strip.text = element_text(size = 8),
+      plot.caption = element_text(colour = 'grey40', size = 8, hjust = 1))
+  if (isTRUE(log_y))
+    p + scale_y_log10(breaks = log_breaks(n = 4), labels = label_number())
+  else
+    p + scale_y_continuous(breaks = pretty_breaks(), labels = label_comma())
+}
+
+plot_doublet_densities <- function(x, runs, bandwidth = 0.01) {
+  real = copy(x$real[run_id %in% runs])
+  artificial = copy(x$artificial[run_id %in% runs])
+  threshold_dt = x$summary[run_id %in% runs]
+  real[, score_category := fifelse(
+    scdbl_class == 'doublet', 'Called doublet', 'Called singlet')]
+  artificial[, score_category := 'Artificial doublet']
+  plot_dt = rbindlist(list(real, artificial), use.names = TRUE, fill = TRUE)
+  category_levels = c('Called singlet', 'Called doublet', 'Artificial doublet')
+  plot_dt[, score_category := factor(score_category, levels = category_levels)]
+  counts = plot_dt[, .N, by = .(run_id, score_category)]
+  plot_dt = plot_dt[counts[N >= 2L], on = .(run_id, score_category)]
+  run_labels = doublet_run_labels(x, runs)
+
+  ggplot(plot_dt, aes(x = score, colour = score_category)) +
+    geom_density(linewidth = 0.55, bw = bandwidth, n = 1024) +
+    geom_vline(
+      data = threshold_dt, aes(xintercept = calling_threshold),
+      inherit.aes = FALSE, colour = 'grey45', linetype = 'dashed',
+      linewidth = 0.4) +
+    facet_wrap(
+      vars(run_id), ncol = 4, scales = 'free_y',
+      labeller = labeller(run_id = as_labeller(run_labels))) +
+    scale_colour_manual(values = c(
+      'Called singlet' = '#4D4D4D',
+      'Called doublet' = '#EF8A62',
+      'Artificial doublet' = '#B2182B')) +
+    scale_x_continuous(limits = c(0, 1), breaks = pretty_breaks()) +
+    scale_y_continuous(
+      trans = pseudo_log_trans(base = 10, sigma = 0.01),
+      breaks = c(0, 0.1, 1, 10, 100, 1000), labels = label_number()) +
+    labs(x = 'scDblFinder score', y = 'Density', colour = NULL) +
+    theme_classic() +
+    theme(
+      strip.background = element_rect(fill = 'white', colour = 'grey75'),
+      strip.text = element_text(size = 8),
+      legend.position = 'bottom')
+}
+
+doublet_run_labels <- function(x, runs) {
+  label_dt = x$summary[run_id %in% runs]
+  setNames(
+    sprintf('%s (%.1f%%)', as.character(label_dt$run_id),
+      label_dt$pct_called_doublet),
+    as.character(label_dt$run_id))
+}
+
+split_doublet_runs <- function(x, page_size = 12L) {
+  split(x$run_levels, ceiling(seq_along(x$run_levels) / page_size))
+}
+
+doublet_page_height <- function(runs) {
+  1.2 + 2.2 * ceiling(length(runs) / 4)
+}
+
+render_doublet_pages <- function(x, pages, plot_fun, chunk_prefix,
+                                heading_level = 4L, ...) {
+  # Child chunks give each page its own device height, including a short last page.
+  for (i in seq_along(pages)) {
+    runs = pages[[i]]
+    cat('\n', strrep('#', heading_level), ' Page ', i, '\n\n', sep = '')
+    page_plot = plot_fun(x, runs, ...)
+    child = c(
+      sprintf(
+        '```{r %s_%d, fig.width=14, fig.height=%s, echo=FALSE, cache=FALSE}',
+        chunk_prefix, i, doublet_page_height(runs)),
+      'print(page_plot)',
+      '```')
+    cat(knitr::knit_child(text = child, envir = environment(), quiet = TRUE),
+      sep = '\n')
+    cat('\n\n')
+  }
+}
+
+summarize_doublet_scores <- function(x) {
+  x$real[, {
+    entropy = numeric(.N)
+    interior = score > 0 & score < 1
+    entropy[interior] = -(score[interior] * log2(score[interior]) +
+      (1 - score[interior]) * log2(1 - score[interior]))
+    list(mean_binary_entropy = mean(entropy))
+  }, by = run_id]
+}
+
+plot_doublet_score_entropy <- function(x) {
+  summary = copy(x$score_summary)
+  summary[, run_id := factor(as.character(run_id),
+    levels = as.character(summary[order(-mean_binary_entropy, run_id), run_id]))]
+  ggplot(summary, aes(x = run_id, y = mean_binary_entropy)) +
+    geom_hline(yintercept = median(summary$mean_binary_entropy),
+      linewidth = 0.45, linetype = 'dashed', colour = 'grey55') +
+    geom_point(size = 2.2, alpha = 0.85, colour = 'grey25') +
+    scale_y_continuous(limits = c(0, NA), breaks = pretty_breaks(),
+      expand = expansion(mult = c(0, 0.05))) +
+    labs(x = NULL, y = 'Mean binary entropy (bits)',
+      caption = 'Samples are ordered by entropy; the dashed line is the across-sample median.') +
+    theme_classic() +
+    theme(axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5),
+      plot.caption = element_text(colour = 'grey40', size = 8, hjust = 1))
 }
