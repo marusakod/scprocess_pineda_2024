@@ -6,11 +6,11 @@
     <meta name="generator" content="pandoc" />
 
     
-        <meta name="date" content="2026-02-28" />
+        <meta name="date" content="2026-04-03" />
     
     <title>Marker genes</title>
 
-        <script src="site_libs/header-attrs-2.30/header-attrs.js"></script>
+        <script src="site_libs/header-attrs-2.32/header-attrs.js"></script>
         <script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link href="site_libs/bootstrap-3.3.7/css/bootstrap.min.css" rel="stylesheet" />
@@ -133,10 +133,13 @@
             <ul>
             <li><a href="#diagnosis"
             id="toc-diagnosis">diagnosis</a></li>
-            <li><a href="#diagnosis_subtype"
-            id="toc-diagnosis_subtype">diagnosis_subtype</a></li>
-            <li><a href="#original_tissue_annotation"
-            id="toc-original_tissue_annotation">original_tissue_annotation</a></li>
+            <li><a href="#sex" id="toc-sex">sex</a></li>
+            <li><a href="#tissue_fine"
+            id="toc-tissue_fine">tissue_fine</a></li>
+            <li><a href="#harmonized_grade"
+            id="toc-harmonized_grade">harmonized_grade</a></li>
+            <li><a href="#braak_stage_ad"
+            id="toc-braak_stage_ad">braak_stage_ad</a></li>
             </ul></li>
             <li><a href="#marker-genes" id="toc-marker-genes">Marker
             genes</a>
@@ -184,7 +187,7 @@
               <span class="icon-bar"></span>
               <span class="icon-bar"></span>
             </button>
-            <a class="navbar-brand" href="index.html">Pineda 2024</a>
+            <a class="navbar-brand" href="index.html">pineda_2024_dev-0.7</a>
           </div>
           <div id="navbar" class="navbar-collapse collapse">
             <ul class="nav navbar-nav">
@@ -201,12 +204,14 @@
       
       <p class="authors">
            <span class="glyphicon glyphicon-user"></span> Will Macnair
-           - Neuroscience and Rare Diseases, Roche Innovation Center,
-Basel, Switzerland
+(1), Maruša Koderman (2)
+           - (1) Computational Sciences Center of Excellence, F
+Hoffmann-La Roche Ltd, (2) Department of Molecular Life Sciences,
+University of Zurich
                <br>
       </p>
-         <p class="date"><span class="glyphicon glyphicon-calendar"></span> February
-28, 2026</p>
+         <p class="date"><span class="glyphicon glyphicon-calendar"></span> April
+03, 2026</p>
            
 
    
@@ -225,15 +230,15 @@ of cells is displayed on a UMAP.</p>
 g_dens  = plot_umap_density(int_dt[, .(cell_id, UMAP1, UMAP2) ])
 g       = g_cl + g_dens
 print(g)</code></pre>
-<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_clusters_sel_res-1.png" width="864" /></p>
+<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_clusters_sel_res-1.png" alt="" width="864" /></p>
 </div>
 <div id="cluster-splits-by-metadata-variables" class="section level2">
 <h2>Cluster splits by metadata variables</h2>
 <p>For each cluster the proportion of cells coming from samples
-associated with specific values of diagnosis, diagnosis_subtype and
-original_tissue_annotation is shown.</p>
+associated with specific values of diagnosis, sex, tissue_fine,
+harmonized_grade and braak_stage_ad is shown.</p>
 <pre class="r"><code>print(plot_clusters_by_metadata(meta_dt, int_dt, meta_vars = metadata_vars, cl_order = cl_ord))</code></pre>
-<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_clusters_by_metadata-1.png" width="768" /></p>
+<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_clusters_by_metadata-1.png" alt="" width="768" /></p>
 </div>
 <div id="metadata-variables-over-umap" class="section level2 tabset">
 <h2 class="tabset">Metadata variables over UMAP</h2>
@@ -248,15 +253,23 @@ some clusters.</p>
 }</code></pre>
 <div id="diagnosis" class="section level3">
 <h3>diagnosis</h3>
-<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_metadata_over_UMAP-1.png" width="768" /></p>
+<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_metadata_over_UMAP-1.png" alt="" width="768" /></p>
 </div>
-<div id="diagnosis_subtype" class="section level3">
-<h3>diagnosis_subtype</h3>
-<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_metadata_over_UMAP-2.png" width="768" /></p>
+<div id="sex" class="section level3">
+<h3>sex</h3>
+<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_metadata_over_UMAP-2.png" alt="" width="768" /></p>
 </div>
-<div id="original_tissue_annotation" class="section level3">
-<h3>original_tissue_annotation</h3>
-<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_metadata_over_UMAP-3.png" width="768" /></p>
+<div id="tissue_fine" class="section level3">
+<h3>tissue_fine</h3>
+<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_metadata_over_UMAP-3.png" alt="" width="768" /></p>
+</div>
+<div id="harmonized_grade" class="section level3">
+<h3>harmonized_grade</h3>
+<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_metadata_over_UMAP-4.png" alt="" width="768" /></p>
+</div>
+<div id="braak_stage_ad" class="section level3">
+<h3>braak_stage_ad</h3>
+<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_metadata_over_UMAP-5.png" alt="" width="768" /></p>
 </div>
 </div>
 <div id="marker-genes" class="section level2">
@@ -287,22 +300,21 @@ contamination.</li>
 }</code></pre>
 <div id="human_brain" class="section level4">
 <h4>human_brain</h4>
-<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_heatmaps_of_genesets-1.png" width="960" /></p>
+<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_heatmaps_of_genesets-1.png" alt="" width="960" /></p>
 </div>
 <div id="hvgs" class="section level4">
 <h4>HVGs</h4>
-<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_heatmaps_of_genesets-2.png" width="960" /></p>
+<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_heatmaps_of_genesets-2.png" alt="" width="960" /></p>
 </div>
 <div id="ambient" class="section level4">
 <h4>ambient</h4>
-<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_heatmaps_of_genesets-3.png" width="960" /></p>
+<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_heatmaps_of_genesets-3.png" alt="" width="960" /></p>
 </div>
 </div>
 <div id="highly-variable-genes" class="section level3 tabset">
 <h3 class="tabset">Highly variable genes</h3>
-<p>Normalized pseudobulk expression values for top 100 highly variable
-genes are shown for each cluster, in descending order of variance
-(variance calculated using <code>DESeq2::vst</code>).</p>
+<p>Pseudobulk log-CPM expression values (TMM-normalised) for the top 100
+highly variable genes are shown for each cluster.</p>
 <pre class="r"><code>n_pages = 10
 per_p   = 10
 p       = 1
@@ -314,43 +326,43 @@ for (i in seq(1, n_pages * per_p, by = per_p)) {
 }</code></pre>
 <div id="page-1" class="section level4">
 <h4>page 1</h4>
-<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_hvgs_pb_int-1.png" width="768" /></p>
+<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_hvgs_pb_int-1.png" alt="" width="768" /></p>
 </div>
 <div id="page-2" class="section level4">
 <h4>page 2</h4>
-<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_hvgs_pb_int-2.png" width="768" /></p>
+<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_hvgs_pb_int-2.png" alt="" width="768" /></p>
 </div>
 <div id="page-3" class="section level4">
 <h4>page 3</h4>
-<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_hvgs_pb_int-3.png" width="768" /></p>
+<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_hvgs_pb_int-3.png" alt="" width="768" /></p>
 </div>
 <div id="page-4" class="section level4">
 <h4>page 4</h4>
-<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_hvgs_pb_int-4.png" width="768" /></p>
+<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_hvgs_pb_int-4.png" alt="" width="768" /></p>
 </div>
 <div id="page-5" class="section level4">
 <h4>page 5</h4>
-<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_hvgs_pb_int-5.png" width="768" /></p>
+<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_hvgs_pb_int-5.png" alt="" width="768" /></p>
 </div>
 <div id="page-6" class="section level4">
 <h4>page 6</h4>
-<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_hvgs_pb_int-6.png" width="768" /></p>
+<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_hvgs_pb_int-6.png" alt="" width="768" /></p>
 </div>
 <div id="page-7" class="section level4">
 <h4>page 7</h4>
-<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_hvgs_pb_int-7.png" width="768" /></p>
+<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_hvgs_pb_int-7.png" alt="" width="768" /></p>
 </div>
 <div id="page-8" class="section level4">
 <h4>page 8</h4>
-<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_hvgs_pb_int-8.png" width="768" /></p>
+<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_hvgs_pb_int-8.png" alt="" width="768" /></p>
 </div>
 <div id="page-9" class="section level4">
 <h4>page 9</h4>
-<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_hvgs_pb_int-9.png" width="768" /></p>
+<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_hvgs_pb_int-9.png" alt="" width="768" /></p>
 </div>
 <div id="page-10" class="section level4">
 <h4>page 10</h4>
-<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_hvgs_pb_int-10.png" width="768" /></p>
+<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_hvgs_pb_int-10.png" alt="" width="768" /></p>
 </div>
 </div>
 <div id="top-marker-genes" class="section level3 tabset">
@@ -365,71 +377,71 @@ cluster.</p>
 }</code></pre>
 <div id="cl01" class="section level4">
 <h4>cl01</h4>
-<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_top_markers_pb_min-1.png" width="768" /></p>
+<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_top_markers_pb_min-1.png" alt="" width="768" /></p>
 </div>
 <div id="cl02" class="section level4">
 <h4>cl02</h4>
-<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_top_markers_pb_min-2.png" width="768" /></p>
+<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_top_markers_pb_min-2.png" alt="" width="768" /></p>
 </div>
 <div id="cl03" class="section level4">
 <h4>cl03</h4>
-<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_top_markers_pb_min-3.png" width="768" /></p>
+<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_top_markers_pb_min-3.png" alt="" width="768" /></p>
 </div>
 <div id="cl04" class="section level4">
 <h4>cl04</h4>
-<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_top_markers_pb_min-4.png" width="768" /></p>
+<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_top_markers_pb_min-4.png" alt="" width="768" /></p>
 </div>
 <div id="cl05" class="section level4">
 <h4>cl05</h4>
-<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_top_markers_pb_min-5.png" width="768" /></p>
+<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_top_markers_pb_min-5.png" alt="" width="768" /></p>
 </div>
 <div id="cl06" class="section level4">
 <h4>cl06</h4>
-<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_top_markers_pb_min-6.png" width="768" /></p>
+<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_top_markers_pb_min-6.png" alt="" width="768" /></p>
 </div>
 <div id="cl07" class="section level4">
 <h4>cl07</h4>
-<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_top_markers_pb_min-7.png" width="768" /></p>
+<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_top_markers_pb_min-7.png" alt="" width="768" /></p>
 </div>
 <div id="cl08" class="section level4">
 <h4>cl08</h4>
-<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_top_markers_pb_min-8.png" width="768" /></p>
+<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_top_markers_pb_min-8.png" alt="" width="768" /></p>
 </div>
 <div id="cl09" class="section level4">
 <h4>cl09</h4>
-<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_top_markers_pb_min-9.png" width="768" /></p>
+<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_top_markers_pb_min-9.png" alt="" width="768" /></p>
 </div>
 <div id="cl10" class="section level4">
 <h4>cl10</h4>
-<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_top_markers_pb_min-10.png" width="768" /></p>
+<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_top_markers_pb_min-10.png" alt="" width="768" /></p>
 </div>
 <div id="cl11" class="section level4">
 <h4>cl11</h4>
-<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_top_markers_pb_min-11.png" width="768" /></p>
+<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_top_markers_pb_min-11.png" alt="" width="768" /></p>
 </div>
 <div id="cl12" class="section level4">
 <h4>cl12</h4>
-<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_top_markers_pb_min-12.png" width="768" /></p>
+<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_top_markers_pb_min-12.png" alt="" width="768" /></p>
 </div>
 <div id="cl13" class="section level4">
 <h4>cl13</h4>
-<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_top_markers_pb_min-13.png" width="768" /></p>
+<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_top_markers_pb_min-13.png" alt="" width="768" /></p>
 </div>
 <div id="cl14" class="section level4">
 <h4>cl14</h4>
-<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_top_markers_pb_min-14.png" width="768" /></p>
+<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_top_markers_pb_min-14.png" alt="" width="768" /></p>
 </div>
 <div id="cl15" class="section level4">
 <h4>cl15</h4>
-<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_top_markers_pb_min-15.png" width="768" /></p>
+<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_top_markers_pb_min-15.png" alt="" width="768" /></p>
 </div>
 <div id="cl16" class="section level4">
 <h4>cl16</h4>
-<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_top_markers_pb_min-16.png" width="768" /></p>
+<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_top_markers_pb_min-16.png" alt="" width="768" /></p>
 </div>
 <div id="cl17" class="section level4">
 <h4>cl17</h4>
-<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_top_markers_pb_min-17.png" width="768" /></p>
+<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_top_markers_pb_min-17.png" alt="" width="768" /></p>
 </div>
 </div>
 </div>
@@ -451,15 +463,15 @@ significance threshold of 0.05, are displayed for each cluster.</p>
 }</code></pre>
 <div id="go_bp" class="section level3">
 <h3>go_bp</h3>
-<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_gsea_results_pb-1.png" width="768" /></p>
+<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_gsea_results_pb-1.png" alt="" width="768" /></p>
 </div>
 <div id="go_cc" class="section level3">
 <h3>go_cc</h3>
-<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_gsea_results_pb-2.png" width="768" /></p>
+<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_gsea_results_pb-2.png" alt="" width="768" /></p>
 </div>
 <div id="go_mf" class="section level3">
 <h3>go_mf</h3>
-<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_gsea_results_pb-3.png" width="768" /></p>
+<p><img src="figure/pineda_marker_genes_0.2.Rmd/plot_gsea_results_pb-3.png" alt="" width="768" /></p>
 </div>
 </div>
 <div id="r-session-info" class="section level2">
@@ -469,7 +481,7 @@ significance threshold of 0.05, are displayed for each cluster.</p>
 <pre class="r"><code>devtools::session_info()</code></pre>
 <pre><code>## ─ Session info ───────────────────────────────────────────────────────────────
 ##  setting  value
-##  version  R version 4.4.3 (2025-02-28)
+##  version  R version 4.5.3 (2026-03-11)
 ##  os       Red Hat Enterprise Linux 8.10 (Ootpa)
 ##  system   x86_64, linux-gnu
 ##  ui       X11
@@ -477,225 +489,216 @@ significance threshold of 0.05, are displayed for each cluster.</p>
 ##  collate  en_US.UTF-8
 ##  ctype    en_US.UTF-8
 ##  tz       Europe/Zurich
-##  date     2026-03-07
-##  pandoc   3.8.2.1 @ /home/macnairw/packages/scprocess/.snakemake/conda/4fef11cadd34f9d2d13a0d6139d09340_/bin/ (via rmarkdown)
+##  date     2026-12-10
+##  pandoc   3.14 @ /projects/site/pred/neurogenomics/users/kodermam/scprocess/.snakemake/conda/0ade7127602767abc49a8abddea9af68_/bin/ (via rmarkdown)
 ##  quarto   NA
 ## 
 ## ─ Packages ───────────────────────────────────────────────────────────────────
 ##  package              * version  date (UTC) lib source
-##  abind                  1.4-8    2024-09-12 [1] CRAN (R 4.4.3)
-##  assertthat           * 0.2.1    2019-03-21 [1] CRAN (R 4.4.3)
-##  basilisk               1.18.0   2024-10-29 [1] Bioconductor 3.20 (R 4.4.2)
-##  basilisk.utils         1.18.0   2024-10-29 [1] Bioconductor 3.20 (R 4.4.2)
-##  beachmat               2.22.0   2024-10-29 [1] Bioconductor 3.20 (R 4.4.3)
-##  beeswarm               0.4.0    2021-06-01 [1] CRAN (R 4.4.3)
-##  Biobase              * 2.66.0   2024-10-29 [1] Bioconductor 3.20 (R 4.4.2)
-##  BiocGenerics         * 0.52.0   2024-10-29 [1] Bioconductor 3.20 (R 4.4.2)
-##  BiocManager            1.30.27  2025-11-14 [1] CRAN (R 4.4.3)
-##  BiocNeighbors          2.0.0    2024-10-29 [1] Bioconductor 3.20 (R 4.4.3)
-##  BiocParallel         * 1.40.0   2024-10-29 [1] Bioconductor 3.20 (R 4.4.2)
-##  BiocSingular           1.22.0   2024-10-29 [1] Bioconductor 3.20 (R 4.4.3)
-##  BiocStyle            * 2.34.0   2024-10-29 [1] Bioconductor 3.20 (R 4.4.2)
-##  bluster                1.16.0   2024-10-29 [1] Bioconductor 3.20 (R 4.4.3)
-##  bookdown               0.45     2025-10-03 [1] CRAN (R 4.4.3)
-##  bslib                  0.9.0    2025-01-30 [1] CRAN (R 4.4.3)
-##  ca                     0.71.1   2020-01-24 [1] CRAN (R 4.4.3)
-##  cachem                 1.1.0    2024-05-16 [1] CRAN (R 4.4.3)
-##  Cairo                  1.7-0    2025-10-29 [1] CRAN (R 4.4.3)
-##  callr                  3.7.6    2024-03-25 [1] CRAN (R 4.4.3)
-##  cellranger             1.1.0    2016-07-27 [1] CRAN (R 4.4.3)
-##  circlize             * 0.4.16   2024-02-20 [1] CRAN (R 4.4.3)
-##  cli                    3.6.5    2025-04-23 [1] CRAN (R 4.4.3)
-##  clue                   0.3-66   2024-11-13 [1] CRAN (R 4.4.3)
-##  cluster                2.1.8.1  2025-03-12 [1] CRAN (R 4.4.3)
-##  codetools              0.2-20   2024-03-31 [1] CRAN (R 4.4.3)
-##  colorspace             2.1-2    2025-09-22 [1] CRAN (R 4.4.3)
-##  ComplexHeatmap       * 2.22.0   2024-10-29 [1] Bioconductor 3.20 (R 4.4.2)
-##  cowplot                1.2.0    2025-07-07 [1] CRAN (R 4.4.3)
-##  crayon                 1.5.3    2024-06-20 [1] CRAN (R 4.4.3)
-##  data.table           * 1.17.8   2025-07-10 [1] CRAN (R 4.4.3)
-##  DelayedArray           0.32.0   2024-10-29 [1] Bioconductor 3.20 (R 4.4.2)
-##  deldir                 2.0-4    2024-02-28 [1] CRAN (R 4.4.3)
-##  DESeq2               * 1.46.0   2024-10-29 [1] Bioconductor 3.20 (R 4.4.3)
-##  devtools               2.4.6    2025-10-03 [1] CRAN (R 4.4.3)
-##  digest                 0.6.39   2025-11-19 [1] CRAN (R 4.4.3)
-##  dir.expiry             1.14.0   2024-10-29 [1] Bioconductor 3.20 (R 4.4.2)
-##  doParallel             1.0.17   2022-02-07 [1] CRAN (R 4.4.3)
-##  dotCall64              1.2      2024-10-04 [1] CRAN (R 4.4.3)
-##  dplyr                  1.1.4    2023-11-17 [1] CRAN (R 4.4.3)
-##  dqrng                  0.3.2    2023-11-29 [1] CRAN (R 4.4.3)
-##  edgeR                * 4.4.0    2024-10-29 [1] Bioconductor 3.20 (R 4.4.2)
-##  ellipsis               0.3.2    2021-04-29 [1] CRAN (R 4.4.3)
-##  evaluate               1.0.5    2025-08-27 [1] CRAN (R 4.4.3)
-##  farver                 2.1.2    2024-05-13 [1] CRAN (R 4.4.3)
-##  fastDummies            1.7.5    2025-01-20 [1] CRAN (R 4.4.3)
-##  fastmap                1.2.0    2024-05-15 [1] CRAN (R 4.4.3)
-##  fastmatch              1.1-6    2024-12-23 [1] CRAN (R 4.4.3)
-##  fgsea                * 1.32.2   2024-12-19 [1] Bioconductor 3.20 (R 4.4.2)
-##  filelock               1.0.3    2023-12-11 [1] CRAN (R 4.4.3)
-##  fitdistrplus           1.2-4    2025-07-03 [1] CRAN (R 4.4.3)
-##  forcats              * 1.0.1    2025-09-25 [1] CRAN (R 4.4.3)
-##  foreach                1.5.2    2022-02-02 [1] CRAN (R 4.4.3)
-##  fs                     1.6.6    2025-04-12 [1] CRAN (R 4.4.3)
-##  future               * 1.68.0   2025-11-17 [1] CRAN (R 4.4.3)
-##  future.apply           1.20.0   2025-06-06 [1] CRAN (R 4.4.3)
-##  generics               0.1.4    2025-05-09 [1] CRAN (R 4.4.3)
-##  GenomeInfoDb         * 1.42.0   2024-10-29 [1] Bioconductor 3.20 (R 4.4.2)
-##  GenomeInfoDbData       1.2.13   2026-03-05 [1] Bioconductor
-##  GenomicRanges        * 1.58.0   2024-10-29 [1] Bioconductor 3.20 (R 4.4.2)
-##  GetoptLong             1.0.5    2020-12-15 [1] CRAN (R 4.4.3)
-##  getPass                0.2-4    2023-12-10 [1] CRAN (R 4.4.3)
-##  ggbeeswarm           * 0.7.2    2023-04-29 [1] CRAN (R 4.4.3)
-##  ggh4x                * 0.3.1    2025-05-30 [1] CRAN (R 4.4.3)
-##  ggplot.multistats    * 1.0.1    2024-09-25 [1] CRAN (R 4.4.3)
-##  ggplot2              * 4.0.1    2025-11-14 [1] CRAN (R 4.4.3)
-##  ggrepel              * 0.9.6    2024-09-07 [1] CRAN (R 4.4.3)
-##  ggridges               0.5.7    2025-08-27 [1] CRAN (R 4.4.3)
-##  git2r                  0.35.0   2024-10-20 [1] CRAN (R 4.4.3)
-##  GlobalOptions          0.1.2    2020-06-10 [1] CRAN (R 4.4.3)
-##  globals                0.18.0   2025-05-08 [1] CRAN (R 4.4.3)
-##  glue                   1.8.0    2024-09-30 [1] CRAN (R 4.4.3)
-##  goftest                1.2-3    2021-10-07 [1] CRAN (R 4.4.3)
-##  gridExtra              2.3      2017-09-09 [1] CRAN (R 4.4.3)
-##  gtable                 0.3.6    2024-10-25 [1] CRAN (R 4.4.3)
-##  harmony              * 1.2.4    2025-10-10 [1] CRAN (R 4.4.3)
-##  hexbin                 1.28.5   2024-11-13 [1] CRAN (R 4.4.3)
-##  htmltools              0.5.8.1  2024-04-04 [1] CRAN (R 4.4.3)
-##  htmlwidgets            1.6.4    2023-12-06 [1] CRAN (R 4.4.3)
-##  httpuv                 1.6.16   2025-04-16 [1] CRAN (R 4.4.3)
-##  httr                   1.4.7    2023-08-15 [1] CRAN (R 4.4.3)
-##  ica                    1.0-3    2022-07-08 [1] CRAN (R 4.4.3)
-##  igraph                 2.1.4    2025-01-23 [1] CRAN (R 4.4.3)
-##  IRanges              * 2.40.0   2024-10-29 [1] Bioconductor 3.20 (R 4.4.2)
-##  irlba                  2.3.5.1  2022-10-03 [1] CRAN (R 4.4.3)
-##  iterators              1.0.14   2022-02-05 [1] CRAN (R 4.4.3)
-##  jquerylib              0.1.4    2021-04-26 [1] CRAN (R 4.4.3)
-##  jsonlite               2.0.0    2025-03-27 [1] CRAN (R 4.4.3)
-##  KernSmooth             2.23-26  2025-01-01 [1] CRAN (R 4.4.3)
-##  knitr                  1.50     2025-03-16 [1] CRAN (R 4.4.3)
-##  labeling               0.4.3    2023-08-29 [1] CRAN (R 4.4.3)
-##  later                  1.4.4    2025-08-27 [1] CRAN (R 4.4.3)
-##  lattice                0.22-7   2025-04-02 [1] CRAN (R 4.4.3)
-##  lazyeval               0.2.2    2019-03-15 [1] CRAN (R 4.4.3)
-##  lifecycle              1.0.4    2023-11-07 [1] CRAN (R 4.4.3)
-##  limma                * 3.62.1   2024-11-03 [1] Bioconductor 3.20 (R 4.4.2)
-##  listenv                0.10.0   2025-11-02 [1] CRAN (R 4.4.3)
-##  lmtest                 0.9-40   2022-03-21 [1] CRAN (R 4.4.3)
-##  locfit                 1.5-9.12 2025-03-05 [1] CRAN (R 4.4.3)
-##  magrittr             * 2.0.4    2025-09-12 [1] CRAN (R 4.4.3)
-##  MASS                   7.3-65   2025-02-28 [1] CRAN (R 4.4.3)
-##  Matrix               * 1.7-4    2025-08-28 [1] CRAN (R 4.4.3)
-##  MatrixGenerics       * 1.18.0   2024-10-29 [1] Bioconductor 3.20 (R 4.4.2)
-##  matrixStats          * 1.5.0    2025-01-07 [1] CRAN (R 4.4.3)
-##  memoise                2.0.1    2021-11-26 [1] CRAN (R 4.4.3)
-##  metapod                1.14.0   2024-10-29 [1] Bioconductor 3.20 (R 4.4.3)
-##  MetBrewer              0.2.0    2022-03-21 [1] CRAN (R 4.4.3)
-##  mime                   0.13     2025-03-17 [1] CRAN (R 4.4.3)
-##  miniUI                 0.1.2    2025-04-17 [1] CRAN (R 4.4.3)
-##  nlme                   3.1-168  2025-03-31 [1] CRAN (R 4.4.3)
-##  otel                   0.2.0    2025-08-29 [1] CRAN (R 4.4.3)
-##  parallelly             1.45.1   2025-07-24 [1] CRAN (R 4.4.3)
-##  patchwork            * 1.3.2    2025-08-25 [1] CRAN (R 4.4.3)
-##  pbapply                1.7-4    2025-07-20 [1] CRAN (R 4.4.3)
-##  pillar                 1.11.1   2025-09-17 [1] CRAN (R 4.4.3)
-##  pkgbuild               1.4.8    2025-05-26 [1] CRAN (R 4.4.3)
-##  pkgconfig              2.0.3    2019-09-22 [1] CRAN (R 4.4.3)
-##  pkgload                1.4.1    2025-09-23 [1] CRAN (R 4.4.3)
-##  plotly                 4.11.0   2025-06-19 [1] CRAN (R 4.4.3)
-##  plyr                   1.8.9    2023-10-02 [1] CRAN (R 4.4.3)
-##  png                    0.1-8    2022-11-29 [1] CRAN (R 4.4.3)
-##  polyclip               1.10-7   2024-07-23 [1] CRAN (R 4.4.3)
-##  processx               3.8.6    2025-02-21 [1] CRAN (R 4.4.3)
-##  progressr              0.18.0   2025-11-06 [1] CRAN (R 4.4.3)
-##  promises               1.5.0    2025-11-01 [1] CRAN (R 4.4.3)
-##  ps                     1.9.1    2025-04-12 [1] CRAN (R 4.4.3)
-##  purrr                  1.2.0    2025-11-04 [1] CRAN (R 4.4.3)
-##  R.methodsS3            1.8.2    2022-06-13 [1] CRAN (R 4.4.3)
-##  R.oo                   1.27.1   2025-05-02 [1] CRAN (R 4.4.3)
-##  R.utils                2.13.0   2025-02-24 [1] CRAN (R 4.4.3)
-##  R6                     2.6.1    2025-02-15 [1] CRAN (R 4.4.3)
-##  RANN                   2.6.2    2024-08-25 [1] CRAN (R 4.4.3)
-##  RColorBrewer         * 1.1-3    2022-04-03 [1] CRAN (R 4.4.3)
-##  Rcpp                 * 1.1.0    2025-07-02 [1] CRAN (R 4.4.3)
-##  RcppAnnoy              0.0.22   2024-01-23 [1] CRAN (R 4.4.3)
-##  RcppHNSW               0.6.0    2024-02-04 [1] CRAN (R 4.4.3)
-##  readxl               * 1.4.5    2025-03-07 [1] CRAN (R 4.4.3)
-##  registry               0.5-1    2019-03-05 [1] CRAN (R 4.4.3)
-##  remotes                2.5.0    2024-03-17 [1] CRAN (R 4.4.3)
-##  reshape2               1.4.5    2025-11-12 [1] CRAN (R 4.4.3)
-##  reticulate             1.44.1   2025-11-14 [1] CRAN (R 4.4.3)
-##  rhdf5                * 2.50.0   2024-10-29 [1] Bioconductor 3.20 (R 4.4.3)
-##  rhdf5filters           1.18.0   2024-10-29 [1] Bioconductor 3.20 (R 4.4.3)
-##  Rhdf5lib               1.28.0   2024-10-29 [1] Bioconductor 3.20 (R 4.4.2)
-##  RhpcBLASctl            0.23-42  2023-02-11 [1] CRAN (R 4.4.3)
-##  rjson                  0.2.23   2024-09-16 [1] CRAN (R 4.4.3)
-##  rlang                  1.1.6    2025-04-11 [1] CRAN (R 4.4.3)
-##  rmarkdown              2.30     2025-09-28 [1] CRAN (R 4.4.3)
-##  rmdformats             1.0.4    2022-05-17 [1] CRAN (R 4.4.3)
-##  ROCR                   1.0-11   2020-05-02 [1] CRAN (R 4.4.3)
-##  rprojroot              2.1.1    2025-08-26 [1] CRAN (R 4.4.3)
-##  RSpectra               0.16-2   2024-07-18 [1] CRAN (R 4.4.3)
-##  rstudioapi             0.17.1   2024-10-22 [1] CRAN (R 4.4.3)
-##  rsvd                   1.0.5    2021-04-16 [1] CRAN (R 4.4.1)
-##  Rtsne                  0.17     2023-12-07 [1] CRAN (R 4.4.3)
-##  S4Arrays               1.6.0    2024-10-29 [1] Bioconductor 3.20 (R 4.4.3)
-##  S4Vectors            * 0.44.0   2024-10-29 [1] Bioconductor 3.20 (R 4.4.2)
-##  S7                     0.2.1    2025-11-14 [1] CRAN (R 4.4.3)
-##  sass                   0.4.10   2025-04-11 [1] CRAN (R 4.4.3)
-##  ScaledMatrix           1.14.0   2024-10-29 [1] Bioconductor 3.20 (R 4.4.2)
-##  scales               * 1.4.0    2025-04-24 [1] CRAN (R 4.4.3)
-##  scater               * 1.34.1   2025-03-03 [1] Bioconductor 3.20 (R 4.4.2)
-##  scattermore            1.2      2023-06-12 [1] CRAN (R 4.4.3)
-##  scran                * 1.34.0   2024-10-29 [1] Bioconductor 3.20 (R 4.4.3)
-##  sctransform            0.4.2    2025-04-30 [1] CRAN (R 4.4.3)
-##  scuttle              * 1.16.0   2024-10-29 [1] Bioconductor 3.20 (R 4.4.3)
-##  seriation            * 1.5.8    2025-08-20 [1] CRAN (R 4.4.3)
-##  sessioninfo            1.2.3    2025-02-05 [1] CRAN (R 4.4.3)
-##  Seurat               * 5.3.1    2025-10-29 [1] CRAN (R 4.4.3)
-##  SeuratObject         * 5.2.0    2025-08-27 [1] CRAN (R 4.4.3)
-##  shape                  1.4.6.1  2024-02-23 [1] CRAN (R 4.4.3)
-##  shiny                  1.11.1   2025-07-03 [1] CRAN (R 4.4.3)
-##  SingleCellExperiment * 1.28.0   2024-10-29 [1] Bioconductor 3.20 (R 4.4.2)
-##  sp                   * 2.2-0    2025-02-01 [1] CRAN (R 4.4.3)
-##  spam                   2.11-1   2025-01-20 [1] CRAN (R 4.4.3)
-##  SparseArray            1.6.0    2024-10-29 [1] Bioconductor 3.20 (R 4.4.3)
-##  spatstat.data          3.1-9    2025-10-18 [1] CRAN (R 4.4.3)
-##  spatstat.explore       3.6-0    2025-11-22 [1] CRAN (R 4.4.3)
-##  spatstat.geom          3.6-1    2025-11-20 [1] CRAN (R 4.4.3)
-##  spatstat.random        3.4-3    2025-11-21 [1] CRAN (R 4.4.3)
-##  spatstat.sparse        3.1-0    2024-06-21 [1] CRAN (R 4.4.3)
-##  spatstat.univar        3.1-5    2025-11-17 [1] CRAN (R 4.4.3)
-##  spatstat.utils         3.2-0    2025-09-20 [1] CRAN (R 4.4.3)
-##  statmod                1.5.1    2025-10-09 [1] CRAN (R 4.4.3)
-##  strex                * 2.0.1    2024-10-03 [1] CRAN (R 4.4.3)
-##  stringi              * 1.8.7    2025-03-27 [1] CRAN (R 4.4.3)
-##  stringr              * 1.6.0    2025-11-04 [1] CRAN (R 4.4.3)
-##  SummarizedExperiment * 1.36.0   2024-10-29 [1] Bioconductor 3.20 (R 4.4.2)
-##  survival               3.8-3    2024-12-17 [1] CRAN (R 4.4.3)
-##  tensor                 1.5.1    2025-06-17 [1] CRAN (R 4.4.3)
-##  tibble                 3.3.0    2025-06-08 [1] CRAN (R 4.4.3)
-##  tidyr                  1.3.1    2024-01-24 [1] CRAN (R 4.4.3)
-##  tidyselect             1.2.1    2024-03-11 [1] CRAN (R 4.4.3)
-##  TSP                    1.2.6    2025-11-27 [1] CRAN (R 4.4.3)
-##  UCSC.utils             1.2.0    2024-10-29 [1] Bioconductor 3.20 (R 4.4.2)
-##  usethis                3.2.1    2025-09-06 [1] CRAN (R 4.4.3)
-##  uwot                 * 0.2.4    2025-11-10 [1] CRAN (R 4.4.3)
-##  vctrs                  0.6.5    2023-12-01 [1] CRAN (R 4.4.3)
-##  vipor                  0.4.7    2023-12-18 [1] CRAN (R 4.4.3)
-##  viridis              * 0.6.5    2024-01-29 [1] CRAN (R 4.4.3)
-##  viridisLite          * 0.4.2    2023-05-02 [1] CRAN (R 4.4.3)
-##  whisker                0.4.1    2022-12-05 [1] CRAN (R 4.4.3)
-##  withr                  3.0.2    2024-10-28 [1] CRAN (R 4.4.3)
-##  workflowr            * 1.7.2    2025-08-18 [1] CRAN (R 4.4.3)
-##  xfun                   0.54     2025-10-30 [1] CRAN (R 4.4.3)
-##  xtable                 1.8-4    2019-04-21 [1] CRAN (R 4.4.3)
-##  XVector                0.46.0   2024-10-29 [1] Bioconductor 3.20 (R 4.4.2)
-##  yaml                   2.3.11   2025-11-28 [1] CRAN (R 4.4.3)
-##  zellkonverter        * 1.16.0   2024-10-29 [1] Bioconductor 3.20 (R 4.4.2)
-##  zlibbioc               1.52.0   2024-10-29 [1] Bioconductor 3.20 (R 4.4.2)
-##  zoo                    1.8-14   2025-04-10 [1] CRAN (R 4.4.3)
+##  abind                  1.4-8    2024-09-12 [1] CRAN (R 4.5.1)
+##  anndataR             * 1.2.3    2026-10-22 [1] Bioconductor 3.23 (R 4.5.3)
+##  assertthat           * 0.2.1    2019-03-21 [1] CRAN (R 4.5.1)
+##  beachmat               2.26.0   2025-10-29 [1] Bioconductor 3.22 (R 4.5.2)
+##  beeswarm               0.4.0    2021-06-01 [1] CRAN (R 4.5.1)
+##  Biobase              * 2.70.0   2025-10-29 [1] Bioconductor 3.22 (R 4.5.2)
+##  BiocGenerics         * 0.56.0   2025-10-29 [1] Bioconductor 3.22 (R 4.5.2)
+##  BiocManager            1.30.27  2025-11-14 [1] CRAN (R 4.5.2)
+##  BiocNeighbors          2.4.0    2025-10-29 [1] Bioconductor 3.22 (R 4.5.2)
+##  BiocParallel         * 1.44.0   2025-10-29 [1] Bioconductor 3.22 (R 4.5.2)
+##  BiocSingular           1.26.1   2025-11-17 [1] Bioconductor 3.22 (R 4.5.2)
+##  BiocStyle            * 2.38.0   2025-10-29 [1] Bioconductor 3.22 (R 4.5.2)
+##  bluster                1.20.0   2025-10-29 [1] Bioconductor 3.22 (R 4.5.2)
+##  bookdown               0.47     2026-06-16 [1] CRAN (R 4.5.3)
+##  bslib                  0.12.0   2026-08-04 [1] CRAN (R 4.5.3)
+##  ca                     0.72     2026-09-13 [1] CRAN (R 4.5.3)
+##  cachem                 1.1.0    2024-05-16 [1] CRAN (R 4.5.1)
+##  Cairo                  1.7-0    2025-10-29 [1] CRAN (R 4.5.2)
+##  callr                  3.7.6    2024-03-25 [1] CRAN (R 4.5.1)
+##  cellranger             1.1.0    2016-07-27 [1] CRAN (R 4.5.1)
+##  circlize             * 0.4.18   2026-04-04 [1] CRAN (R 4.5.3)
+##  cli                    3.6.6    2026-04-09 [1] CRAN (R 4.5.3)
+##  clue                   0.3-68   2026-03-26 [1] CRAN (R 4.5.3)
+##  cluster                2.1.8.3  2026-07-30 [1] CRAN (R 4.5.3)
+##  codetools              0.2-20   2024-03-31 [1] CRAN (R 4.5.1)
+##  colorspace             2.1-3    2026-07-12 [1] CRAN (R 4.5.3)
+##  ComplexHeatmap       * 2.26.1   2026-02-03 [1] Bioconductor 3.22 (R 4.5.2)
+##  cowplot                1.2.0    2025-07-07 [1] CRAN (R 4.5.1)
+##  crayon                 1.5.3    2024-06-20 [1] CRAN (R 4.5.1)
+##  data.table           * 1.18.6.1 2026-08-24 [1] CRAN (R 4.5.3)
+##  DelayedArray           0.36.1   2026-03-31 [1] Bioconductor 3.22 (R 4.5.3)
+##  deldir                 2.0-4    2024-02-28 [1] CRAN (R 4.5.1)
+##  DESeq2               * 1.50.2   2025-11-13 [1] Bioconductor 3.22 (R 4.5.2)
+##  devtools               2.5.2    2026-04-30 [1] CRAN (R 4.5.3)
+##  digest                 0.6.39   2025-11-19 [1] CRAN (R 4.5.2)
+##  doParallel             1.0.17   2022-02-07 [1] CRAN (R 4.5.1)
+##  dotCall64              1.2      2024-10-04 [1] CRAN (R 4.5.1)
+##  dplyr                  1.2.1    2026-04-03 [1] CRAN (R 4.5.3)
+##  dqrng                  0.3.2    2023-11-29 [1] CRAN (R 4.5.1)
+##  edgeR                * 4.8.2    2025-12-25 [1] Bioconductor 3.22 (R 4.5.3)
+##  ellipsis               0.3.3    2026-04-04 [1] CRAN (R 4.5.3)
+##  evaluate               1.0.5    2025-08-27 [1] CRAN (R 4.5.1)
+##  farver                 2.1.2    2024-05-13 [1] CRAN (R 4.5.1)
+##  fastDummies            1.7.6    2026-04-22 [1] CRAN (R 4.5.3)
+##  fastmap                1.2.0    2024-05-15 [1] CRAN (R 4.5.1)
+##  fastmatch              1.1-8    2026-01-17 [1] CRAN (R 4.5.2)
+##  fgsea                * 1.36.2   2026-01-05 [1] Bioconductor 3.22 (R 4.5.2)
+##  fitdistrplus           1.2-6    2026-01-24 [1] CRAN (R 4.5.2)
+##  forcats              * 1.0.1    2025-09-25 [1] CRAN (R 4.5.1)
+##  foreach                1.5.2    2022-02-02 [1] CRAN (R 4.5.1)
+##  fs                     2.1.0    2026-04-18 [1] CRAN (R 4.5.3)
+##  future               * 1.82.0   2026-11-02 [1] CRAN (R 4.5.3)
+##  future.apply           1.21.0   2026-10-16 [1] CRAN (R 4.5.3)
+##  generics             * 0.1.4    2025-05-09 [1] CRAN (R 4.5.1)
+##  GenomicRanges        * 1.62.1   2025-12-08 [1] Bioconductor 3.22 (R 4.5.2)
+##  GetoptLong             1.1.1    2026-04-08 [1] CRAN (R 4.5.3)
+##  getPass                0.2-4    2023-12-10 [1] CRAN (R 4.5.1)
+##  ggbeeswarm           * 0.7.3    2025-11-29 [1] CRAN (R 4.5.2)
+##  ggh4x                * 0.3.1    2025-05-30 [1] CRAN (R 4.5.1)
+##  ggplot.multistats    * 1.0.1    2024-09-25 [1] CRAN (R 4.5.1)
+##  ggplot2              * 4.0.4    2026-11-14 [1] CRAN (R 4.5.3)
+##  ggrepel              * 0.9.8    2026-03-17 [1] CRAN (R 4.5.3)
+##  ggridges               0.5.7    2025-08-27 [1] CRAN (R 4.5.1)
+##  git2r                  0.35.0   2024-10-20 [1] CRAN (R 4.5.1)
+##  GlobalOptions          0.1.4    2026-04-08 [1] CRAN (R 4.5.3)
+##  globals                0.20.0   2026-10-11 [1] CRAN (R 4.5.3)
+##  glue                   1.8.1    2026-04-17 [1] CRAN (R 4.5.3)
+##  goftest                1.2-3    2021-10-07 [1] CRAN (R 4.5.1)
+##  gridExtra              2.3.1    2026-06-25 [1] CRAN (R 4.5.3)
+##  gtable                 0.3.6    2024-10-25 [1] CRAN (R 4.5.1)
+##  harmony              * 2.0.5    2026-06-12 [1] CRAN (R 4.5.3)
+##  hexbin                 1.28.6   2026-07-28 [1] CRAN (R 4.5.3)
+##  htmltools              0.5.9    2025-12-04 [1] CRAN (R 4.5.2)
+##  htmlwidgets            1.6.4    2023-12-06 [1] CRAN (R 4.5.1)
+##  httpuv                 1.6.17   2026-03-18 [1] CRAN (R 4.5.3)
+##  httr                   1.4.9    2026-09-01 [1] CRAN (R 4.5.3)
+##  ica                    1.0-3    2022-07-08 [1] CRAN (R 4.5.1)
+##  igraph                 2.3.4    2026-09-30 [1] CRAN (R 4.5.3)
+##  IRanges              * 2.44.0   2025-10-29 [1] Bioconductor 3.22 (R 4.5.2)
+##  irlba                  2.4.1    2026-10-05 [1] CRAN (R 4.5.3)
+##  iterators              1.0.14   2022-02-05 [1] CRAN (R 4.5.1)
+##  jquerylib              0.1.4    2021-04-26 [1] CRAN (R 4.5.1)
+##  jsonlite               2.0.0    2025-03-27 [1] CRAN (R 4.5.1)
+##  KernSmooth             2.23-27  2026-08-12 [1] CRAN (R 4.5.3)
+##  knitr                  1.52     2026-09-06 [1] CRAN (R 4.5.3)
+##  labeling               0.4.3    2023-08-29 [1] CRAN (R 4.5.1)
+##  later                  1.4.8    2026-03-05 [1] CRAN (R 4.5.2)
+##  lattice                0.23-1   2026-08-12 [1] CRAN (R 4.5.3)
+##  lifecycle              1.0.5    2026-01-08 [1] CRAN (R 4.5.2)
+##  limma                * 3.66.0   2025-10-29 [1] Bioconductor 3.22 (R 4.5.2)
+##  listenv                1.1.0    2026-10-04 [1] CRAN (R 4.5.3)
+##  lmtest                 0.9-40   2022-03-21 [1] CRAN (R 4.5.1)
+##  locfit                 1.5-9.12 2025-03-05 [1] CRAN (R 4.5.1)
+##  magrittr             * 2.0.5    2026-04-04 [1] CRAN (R 4.5.3)
+##  MASS                   7.3-66   2026-07-15 [1] CRAN (R 4.5.3)
+##  Matrix               * 1.7-6    2026-07-25 [1] CRAN (R 4.5.3)
+##  MatrixGenerics       * 1.22.0   2025-10-29 [1] Bioconductor 3.22 (R 4.5.2)
+##  matrixStats          * 1.5.0    2025-01-07 [1] CRAN (R 4.5.1)
+##  memoise                2.0.1    2021-11-26 [1] CRAN (R 4.5.1)
+##  metapod                1.18.0   2025-10-29 [1] Bioconductor 3.22 (R 4.5.2)
+##  MetBrewer              0.2.0    2022-03-21 [1] CRAN (R 4.5.1)
+##  mime                   0.13     2025-03-17 [1] CRAN (R 4.5.1)
+##  miniUI                 0.1.2    2025-04-17 [1] CRAN (R 4.5.1)
+##  nlme                   3.1-170  2026-07-15 [1] CRAN (R 4.5.3)
+##  otel                   0.2.0    2025-08-29 [1] CRAN (R 4.5.1)
+##  parallelly             1.50.0   2026-10-31 [1] CRAN (R 4.5.3)
+##  patchwork            * 1.3.2    2025-08-25 [1] CRAN (R 4.5.1)
+##  pbapply                1.7-4    2025-07-20 [1] CRAN (R 4.5.1)
+##  pillar                 1.11.1   2025-09-17 [1] CRAN (R 4.5.1)
+##  pkgbuild               1.4.8    2025-05-26 [1] CRAN (R 4.5.1)
+##  pkgconfig              2.0.3    2019-09-22 [1] CRAN (R 4.5.1)
+##  pkgload                1.5.3    2026-06-15 [1] CRAN (R 4.5.3)
+##  plotly                 4.12.1   2026-07-22 [1] CRAN (R 4.5.3)
+##  plyr                   1.8.9    2023-10-02 [1] CRAN (R 4.5.1)
+##  png                    0.1-9    2026-03-15 [1] CRAN (R 4.5.3)
+##  polyclip               1.10-7   2024-07-23 [1] CRAN (R 4.5.1)
+##  processx               3.10.0   2026-11-19 [1] CRAN (R 4.5.3)
+##  progressr              1.1.0    2026-10-18 [1] CRAN (R 4.5.3)
+##  promises               1.5.0    2025-11-01 [1] CRAN (R 4.5.2)
+##  ps                     1.9.3    2026-04-20 [1] CRAN (R 4.5.3)
+##  purrr                  1.2.2    2026-04-10 [1] CRAN (R 4.5.3)
+##  R.methodsS3            1.8.2    2022-06-13 [1] CRAN (R 4.5.1)
+##  R.oo                   1.27.1   2025-05-02 [1] CRAN (R 4.5.1)
+##  R.utils                2.13.0   2025-02-24 [1] CRAN (R 4.5.1)
+##  R6                     2.6.1    2025-02-15 [1] CRAN (R 4.5.1)
+##  RANN                   2.6.2    2024-08-25 [1] CRAN (R 4.5.1)
+##  RColorBrewer         * 1.1-3    2022-04-03 [1] CRAN (R 4.5.1)
+##  Rcpp                 * 1.1.2    2026-07-05 [1] CRAN (R 4.5.3)
+##  RcppAnnoy              0.0.23   2026-01-12 [1] CRAN (R 4.5.2)
+##  RcppHNSW               0.7.0    2026-05-26 [1] CRAN (R 4.5.3)
+##  readxl               * 1.6.0    2026-10-17 [1] CRAN (R 4.5.3)
+##  registry               0.5-1    2019-03-05 [1] CRAN (R 4.5.1)
+##  reshape2               1.4.5    2025-11-12 [1] CRAN (R 4.5.2)
+##  reticulate             1.47.0   2026-09-03 [1] CRAN (R 4.5.3)
+##  rhdf5                * 2.54.1   2025-12-04 [1] Bioconductor 3.22 (R 4.5.2)
+##  rhdf5filters           1.22.0   2025-10-29 [1] Bioconductor 3.22 (R 4.5.2)
+##  Rhdf5lib               1.32.0   2025-10-29 [1] Bioconductor 3.22 (R 4.5.2)
+##  RhpcBLASctl            0.23-42  2023-02-11 [1] CRAN (R 4.5.1)
+##  rjson                  0.2.23   2024-09-16 [1] CRAN (R 4.5.1)
+##  rlang                  1.3.0    2026-07-05 [1] CRAN (R 4.5.3)
+##  rmarkdown              2.32     2026-09-01 [1] CRAN (R 4.5.3)
+##  rmdformats             1.0.4    2022-05-17 [1] CRAN (R 4.5.1)
+##  ROCR                   1.0-12   2026-01-23 [1] CRAN (R 4.5.2)
+##  rprojroot              2.1.1    2025-08-26 [1] CRAN (R 4.5.1)
+##  RSpectra               0.16-2   2024-07-18 [1] CRAN (R 4.5.1)
+##  rstudioapi             0.19.0   2026-06-11 [1] CRAN (R 4.5.3)
+##  rsvd                   2.0.0    2026-11-02 [1] CRAN (R 4.5.3)
+##  Rtsne                  0.17     2023-12-07 [1] CRAN (R 4.5.1)
+##  S4Arrays               1.10.1   2025-12-01 [1] Bioconductor 3.22 (R 4.5.2)
+##  S4Vectors            * 0.48.1   2026-04-05 [1] Bioconductor 3.22 (R 4.5.3)
+##  S7                     1.0.0    2026-11-19 [1] CRAN (R 4.5.3)
+##  sass                   0.5.0    2026-11-20 [1] CRAN (R 4.5.3)
+##  ScaledMatrix           1.18.0   2025-10-29 [1] Bioconductor 3.22 (R 4.5.2)
+##  scales               * 1.4.0    2025-04-24 [1] CRAN (R 4.5.1)
+##  scater               * 1.38.1   2026-03-20 [1] Bioconductor 3.22 (R 4.5.3)
+##  scattermore            1.2      2023-06-12 [1] CRAN (R 4.5.1)
+##  scran                * 1.38.1   2026-02-25 [1] Bioconductor 3.22 (R 4.5.3)
+##  sctransform            0.4.3    2026-01-10 [1] CRAN (R 4.5.2)
+##  scuttle              * 1.20.0   2025-10-30 [1] Bioconductor 3.22 (R 4.5.2)
+##  Seqinfo              * 1.0.0    2025-10-29 [1] Bioconductor 3.22 (R 4.5.2)
+##  seriation            * 1.5.8    2025-08-20 [1] CRAN (R 4.5.1)
+##  sessioninfo            1.2.4    2026-06-04 [1] CRAN (R 4.5.3)
+##  Seurat               * 5.5.1    2026-06-26 [1] CRAN (R 4.5.3)
+##  SeuratObject         * 5.4.0    2026-04-11 [1] CRAN (R 4.5.3)
+##  shape                  1.4.6.1  2024-02-23 [1] CRAN (R 4.5.1)
+##  shiny                  1.14.0   2026-06-21 [1] CRAN (R 4.5.3)
+##  SingleCellExperiment * 1.32.0   2025-10-29 [1] Bioconductor 3.22 (R 4.5.2)
+##  sp                   * 2.2-3    2026-07-19 [1] CRAN (R 4.5.3)
+##  spam                   2.11-4   2026-05-29 [1] CRAN (R 4.5.3)
+##  SparseArray            1.10.10  2026-03-30 [1] Bioconductor 3.22 (R 4.5.3)
+##  spatstat.data          3.1-9    2025-10-18 [1] CRAN (R 4.5.1)
+##  spatstat.explore       3.8-2    2026-07-27 [1] CRAN (R 4.5.3)
+##  spatstat.geom          3.8-2    2026-07-24 [1] CRAN (R 4.5.3)
+##  spatstat.random        3.5-1    2026-07-27 [1] CRAN (R 4.5.3)
+##  spatstat.sparse        3.2-0    2026-05-21 [1] CRAN (R 4.5.3)
+##  spatstat.univar        3.2-0    2026-05-18 [1] CRAN (R 4.5.3)
+##  spatstat.utils         3.2-5    2026-09-11 [1] CRAN (R 4.5.3)
+##  statmod                1.5.2    2026-05-17 [1] CRAN (R 4.5.3)
+##  strex                * 2.1.0    2026-07-05 [1] CRAN (R 4.5.3)
+##  stringi              * 1.8.9    2026-08-04 [1] CRAN (R 4.5.3)
+##  stringr              * 1.6.0    2025-11-04 [1] CRAN (R 4.5.2)
+##  SummarizedExperiment * 1.40.0   2025-10-29 [1] Bioconductor 3.22 (R 4.5.2)
+##  survival               3.8-12   2026-09-09 [1] CRAN (R 4.5.3)
+##  tensor                 1.5.1    2025-06-17 [1] CRAN (R 4.5.1)
+##  tibble                 3.3.1    2026-01-11 [1] CRAN (R 4.5.2)
+##  tidyr                  1.3.2    2025-12-19 [1] CRAN (R 4.5.2)
+##  tidyselect             1.2.1    2024-03-11 [1] CRAN (R 4.5.1)
+##  TSP                    1.3.0    2026-11-13 [1] CRAN (R 4.5.3)
+##  usethis                3.2.1    2025-09-06 [1] CRAN (R 4.5.1)
+##  uwot                 * 0.2.5    2026-08-29 [1] CRAN (R 4.5.3)
+##  vctrs                  0.7.3    2026-04-11 [1] CRAN (R 4.5.3)
+##  vipor                  0.4.7    2023-12-18 [1] CRAN (R 4.5.1)
+##  viridis              * 0.6.5    2024-01-29 [1] CRAN (R 4.5.1)
+##  viridisLite          * 0.4.3    2026-02-04 [1] CRAN (R 4.5.2)
+##  whisker                0.4.1    2022-12-05 [1] CRAN (R 4.5.1)
+##  withr                  3.0.3    2026-06-19 [1] CRAN (R 4.5.3)
+##  workflowr            * 1.7.2    2025-08-18 [1] CRAN (R 4.5.1)
+##  xfun                   0.61     2026-09-16 [1] CRAN (R 4.5.3)
+##  xtable                 1.8-8    2026-02-22 [1] CRAN (R 4.5.2)
+##  XVector                0.50.0   2025-10-29 [1] Bioconductor 3.22 (R 4.5.2)
+##  yaml                   2.3.12   2025-12-10 [1] CRAN (R 4.5.2)
+##  zoo                    1.9-0    2026-07-31 [1] CRAN (R 4.5.3)
 ## 
-##  [1] /home/macnairw/packages/scprocess/.snakemake/conda/4fef11cadd34f9d2d13a0d6139d09340_/lib/R/library
+##  [1] /projects/site/pred/neurogenomics/users/kodermam/scprocess/.snakemake/conda/0ade7127602767abc49a8abddea9af68_/lib/R/library
 ##  * ── Packages attached to the search path.
 ## 
 ## ──────────────────────────────────────────────────────────────────────────────</code></pre>

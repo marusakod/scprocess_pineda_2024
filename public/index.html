@@ -6,11 +6,11 @@
     <meta name="generator" content="pandoc" />
 
     
-        <meta name="date" content="2026-02-28" />
+        <meta name="date" content="2026-04-03" />
     
     <title>pineda_2024</title>
 
-        <script src="site_libs/header-attrs-2.30/header-attrs.js"></script>
+        <script src="site_libs/header-attrs-2.32/header-attrs.js"></script>
         <script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link href="site_libs/bootstrap-3.3.7/css/bootstrap.min.css" rel="stylesheet" />
@@ -124,8 +124,6 @@
             <ul>
             <li><a href="#core-steps" id="toc-core-steps">Core
             steps</a></li>
-            <li><a href="#cell-type-annotation"
-            id="toc-cell-type-annotation">Cell type annotation</a></li>
             <li><a href="#subclustering"
             id="toc-subclustering">Subclustering</a></li>
             <li><a href="#config-files" id="toc-config-files">Config
@@ -154,7 +152,7 @@
               <span class="icon-bar"></span>
               <span class="icon-bar"></span>
             </button>
-            <a class="navbar-brand" href="index.html">Pineda 2024</a>
+            <a class="navbar-brand" href="index.html">pineda_2024_dev-0.7</a>
           </div>
           <div id="navbar" class="navbar-collapse collapse">
             <ul class="nav navbar-nav">
@@ -171,12 +169,14 @@
       
       <p class="authors">
            <span class="glyphicon glyphicon-user"></span> Will Macnair
-           - Neuroscience and Rare Diseases, Roche Innovation Center,
-Basel, Switzerland
+(1), Maruša Koderman (2)
+           - (1) Computational Sciences Center of Excellence, F
+Hoffmann-La Roche Ltd, (2) Department of Molecular Life Sciences,
+University of Zurich
                <br>
       </p>
-         <p class="date"><span class="glyphicon glyphicon-calendar"></span> February
-28, 2026</p>
+         <p class="date"><span class="glyphicon glyphicon-calendar"></span> April
+03, 2026</p>
            
 
    
@@ -196,26 +196,26 @@ outputs for your project.</p>
 <li><p>Mapping (<a href="pineda_mapping.html">link</a>)</p></li>
 <li><p>Ambient RNA removal (<a
 href="pineda_ambient.html">link</a>)</p></li>
-<li><p>QC (<a href="pineda_qc.html">link</a>)</p></li>
+<li><p>Doublet identification and QC (<a
+href="pineda_qc.html">link</a>)</p></li>
 <li><p>Highly variable genes (<a
 href="pineda_hvgs.html">link</a>)</p></li>
 <li><p>Integration (<a href="pineda_integration.html">link</a>)</p></li>
 <li><p>Marker genes (<a
 href="pineda_marker_genes_0.2.html">link</a>)</p></li>
-</ul>
-</div>
-<div id="cell-type-annotation" class="section level2">
-<h2>Cell type annotation</h2>
-<ul>
-<li>Celltype labelling (<a
-href="pineda_label_celltypes.html">link</a>)</li>
+<li><p>Celltype labelling (<a
+href="pineda_label_celltypes.html">link</a>)</p></li>
 </ul>
 </div>
 <div id="subclustering" class="section level2">
 <h2>Subclustering</h2>
 <ul>
-<li>myeloid_0.5 (<a href="pineda_zoom_myeloid_0.5.html">link</a>)</li>
+<li>astrocytes_0.2 (<a
+href="pineda_zoom_astrocytes_0.2.html">link</a>)</li>
+<li>myeloid_0.2 (<a href="pineda_zoom_myeloid_0.2.html">link</a>)</li>
 <li>neurons_0.2 (<a href="pineda_zoom_neurons_0.2.html">link</a>)</li>
+<li>oligos_0.2 (<a href="pineda_zoom_oligos_0.2.html">link</a>)</li>
+<li>vascular_0.2 (<a href="pineda_zoom_vascular_0.2.html">link</a>)</li>
 </ul>
 </div>
 <div id="config-files" class="section level2">
@@ -225,47 +225,50 @@ href="pineda_label_celltypes.html">link</a>)</li>
 ▸ <em>config-pineda_2024.yaml</em> (click to expand)
 </summary>
 <pre class="yaml"><code>project:
-  proj_dir:         /pstore/data/brain-sc-analysis/studies/pineda_2024
-  arv_uuids:        [not shown]
-  arv_instance:     arkau
+  proj_dir:         /pstore/data/brain-sc-analysis/projects/pineda_2024_dev-0.7
+  arv_uuids: [&#39;not shown&#39;]
   show_arv_uuids:   False
   full_tag:         pineda_2024
   short_tag:        pineda
-  your_name:        Will Macnair
-  affiliation:      Neuroscience and Rare Diseases, Roche Innovation Center, Basel, Switzerland
-  sample_metadata:  data/metadata/pineda_2024_harmonized_metadata.csv
-  metadata_vars:    [diagnosis, diagnosis_subtype, original_tissue_annotation]
+  your_name:        Will Macnair (1), Maruša Koderman (2)
+  affiliation:      (1) Computational Sciences Center of Excellence, F Hoffmann-La Roche Ltd, (2) Department of Molecular Life Sciences, University of Zurich
+  sample_metadata:  /pstore/data/brain-sc-analysis/projects/pineda_2024/data/metadata/pineda_2024_harmonized_metadata.csv
+  metadata_vars: [diagnosis, sex, tissue_fine, harmonized_grade, braak_stage_ad]
   ref_txome:        human_2024
-  date_stamp:       &quot;2026-02-28&quot;
-  custom_sample_params: data/metadata/custom_params_pineda_2024.yaml
-  # exclude:
-  #   sample_id:      [SRR27882190]
+  date_stamp:       &quot;2026-04-03&quot;
+  tenx_assay_type: poly_a
+  custom_sample_params: data/configs/custom_params_pineda_2024.yaml
 ambient:
   ambient_method:   cellbender
 qc:
-  qc_max_mito:      0.10
-  qc_max_splice:    0.75
+  qc_min_counts: 500
+  qc_min_feats:  300
+  qc_max_mito:   0.1
+  qc_min_splice: 0
+  qc_max_splice: 0.75
+  qc_min_cells:  100
+  dbl_min_feats: 100
+  exclude_mito:  True
 marker_genes:
   mkr_custom_genesets:
   - name: human_brain
 label_celltypes:
-  - labeller:       scprocess
-    model:          human_cns
-zoom:
-  - data/metadata/zoom_params_pineda_2024_myeloid.yaml
-  - data/metadata/zoom_params_pineda_2024_neurons.yaml
+  - labeller:    scprocess
+    model:       human_cns
 resources:
-  retries:                          1
-  gb_render_html_label_celltypes:   32
-  gb_render_html_zoom:              32
-  gb_run_integration:               64
-  gb_run_marker_genes:              98
-  gb_zoom_run_marker_genes:         98
-  mins_render_html_label_celltypes: 60
-  mins_run_cellbender:              180
-  mins_run_mapping:                 120
-  mins_run_marker_genes:            180
-  mins_zoom_run_marker_genes:       120</code></pre>
+  retries: 3
+  mins_run_mapping: 180
+  mins_run_cellbender: 180
+  n_run_mapping: 16
+  mins_run_marker_genes: 180
+  mins_zoom_run_marker_genes: 180
+  gb_zoom_run_marker_genes: 100
+zoom:
+  - /pstore/data/brain-sc-analysis/projects/pineda_2024_dev-0.7/data/configs/zoom_params_pineda_2024_astrocytes.yaml
+  - /pstore/data/brain-sc-analysis/projects/pineda_2024_dev-0.7/data/configs/zoom_params_pineda_2024_myeloid.yaml
+  - /pstore/data/brain-sc-analysis/projects/pineda_2024_dev-0.7/data/configs/zoom_params_pineda_2024_neurons.yaml
+  - /pstore/data/brain-sc-analysis/projects/pineda_2024_dev-0.7/data/configs/zoom_params_pineda_2024_oligos.yaml
+  - /pstore/data/brain-sc-analysis/projects/pineda_2024_dev-0.7/data/configs/zoom_params_pineda_2024_vascular.yaml</code></pre>
 </details>
 <details closed>
 <summary>
@@ -280,29 +283,58 @@ resources:
 </details>
 <details closed>
 <summary>
+▸ <em>zoom_params_pineda_2024_astrocytes.yaml</em> (click to expand)
+</summary>
+<pre class="yaml"><code>zoom:
+  name:          astrocytes
+  labels_source: scprocess
+  model:         human_cns
+  sel_labels:    [Astroglia]
+  labels_col:    coarse_predicted_label_agg</code></pre>
+</details>
+<details closed>
+<summary>
 ▸ <em>zoom_params_pineda_2024_myeloid.yaml</em> (click to expand)
 </summary>
 <pre class="yaml"><code>zoom:
-  name:           myeloid
-  labels_source:  scprocess
-  model:          human_cns
-  sel_labels:     [&quot;Micro_Mono&quot;]
-  labels_col:     predicted_label_agg
-integration:
-  int_n_dims:     20
-marker_genes:
-  mkr_sel_res:    0.5</code></pre>
+  name:          myeloid
+  labels_source: scprocess
+  model:         human_cns
+  sel_labels:    [Microglia]
+  labels_col:    predicted_label_agg</code></pre>
 </details>
 <details closed>
 <summary>
 ▸ <em>zoom_params_pineda_2024_neurons.yaml</em> (click to expand)
 </summary>
 <pre class="yaml"><code>zoom:
-  name:           neurons
-  labels_source:  scprocess
-  model:          human_cns
-  sel_labels:     [&quot;Neurons&quot;]
-  labels_col:     predicted_label_agg</code></pre>
+  name:          neurons
+  labels_source: scprocess
+  model:         human_cns
+  sel_labels:    [Neuron]
+  labels_col:    coarse_predicted_label_agg</code></pre>
+</details>
+<details closed>
+<summary>
+▸ <em>zoom_params_pineda_2024_oligos.yaml</em> (click to expand)
+</summary>
+<pre class="yaml"><code>zoom:
+  name:          oligos
+  labels_source: scprocess
+  model:         human_cns
+  sel_labels:    [&quot;OPC / COP&quot;, Oligodendrocyte]
+  labels_col:    coarse_predicted_label_agg</code></pre>
+</details>
+<details closed>
+<summary>
+▸ <em>zoom_params_pineda_2024_vascular.yaml</em> (click to expand)
+</summary>
+<pre class="yaml"><code>zoom:
+  name:          vascular
+  labels_source: scprocess
+  model:         human_cns
+  sel_labels:    [&quot;Vascular / fibroblast&quot;]
+  labels_col:    coarse_predicted_label_agg</code></pre>
 </details>
 </div>
 </div>

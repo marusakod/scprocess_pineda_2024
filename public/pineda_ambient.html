@@ -6,7 +6,7 @@
     <meta name="generator" content="pandoc" />
 
     
-        <meta name="date" content="2026-02-28" />
+        <meta name="date" content="2026-04-03" />
     
     <title>Ambient RNA removal diagnostics</title>
 
@@ -490,7 +490,7 @@
               <span class="icon-bar"></span>
               <span class="icon-bar"></span>
             </button>
-            <a class="navbar-brand" href="index.html">Pineda 2024</a>
+            <a class="navbar-brand" href="index.html">pineda_2024_dev-0.7</a>
           </div>
           <div id="navbar" class="navbar-collapse collapse">
             <ul class="nav navbar-nav">
@@ -507,12 +507,14 @@
       
       <p class="authors">
            <span class="glyphicon glyphicon-user"></span> Will Macnair
-           - Neuroscience and Rare Diseases, Roche Innovation Center,
-Basel, Switzerland
+(1), Maruša Koderman (2)
+           - (1) Computational Sciences Center of Excellence, F
+Hoffmann-La Roche Ltd, (2) Department of Molecular Life Sciences,
+University of Zurich
                <br>
       </p>
-         <p class="date"><span class="glyphicon glyphicon-calendar"></span> February
-28, 2026</p>
+         <p class="date"><span class="glyphicon glyphicon-calendar"></span> April
+03, 2026</p>
            
 
    
@@ -1216,7 +1218,7 @@ typically occurs in low-quality samples where cell-containing barcodes
 and empty droplets cannot be clearly distinguished in the barcode rank
 plot. The table below shows the proportion of included droplets that
 were classified as cells by CellBender. Samples where this proportion
-exceeded % were excluded from further analysis.</p>
+exceeded 90% were excluded from further analysis.</p>
 <pre class="r"><code>calc_ambient_exclusions(stats_dt, run_var) %&gt;% knitr::kable()</code></pre>
 <table>
 <thead>
@@ -1231,1045 +1233,1045 @@ exceeded % were excluded from further analysis.</p>
 <tbody>
 <tr class="odd">
 <td align="left">GSM5292143</td>
-<td align="right">35173</td>
-<td align="right">11679</td>
-<td align="right">33.2</td>
+<td align="right">33586</td>
+<td align="right">11629</td>
+<td align="right">34.6</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="even">
 <td align="left">GSM5292144</td>
-<td align="right">37914</td>
+<td align="right">31799</td>
 <td align="right">16306</td>
-<td align="right">43.0</td>
+<td align="right">51.3</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="odd">
 <td align="left">GSM5292145</td>
-<td align="right">29983</td>
-<td align="right">7186</td>
-<td align="right">24.0</td>
+<td align="right">30172</td>
+<td align="right">7144</td>
+<td align="right">23.7</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="even">
 <td align="left">GSM5292146</td>
-<td align="right">35361</td>
-<td align="right">12222</td>
-<td align="right">34.6</td>
+<td align="right">34205</td>
+<td align="right">12042</td>
+<td align="right">35.2</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="odd">
 <td align="left">GSM5292147</td>
-<td align="right">37893</td>
-<td align="right">13946</td>
+<td align="right">38103</td>
+<td align="right">14011</td>
 <td align="right">36.8</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="even">
 <td align="left">GSM5292148</td>
-<td align="right">36487</td>
-<td align="right">12769</td>
-<td align="right">35.0</td>
+<td align="right">28333</td>
+<td align="right">12671</td>
+<td align="right">44.7</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="odd">
 <td align="left">GSM5292149</td>
-<td align="right">41396</td>
-<td align="right">16483</td>
-<td align="right">39.8</td>
+<td align="right">39758</td>
+<td align="right">16726</td>
+<td align="right">42.1</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="even">
 <td align="left">GSM5292150</td>
-<td align="right">40048</td>
-<td align="right">14190</td>
-<td align="right">35.4</td>
+<td align="right">37509</td>
+<td align="right">14165</td>
+<td align="right">37.8</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="odd">
 <td align="left">GSM5292151</td>
-<td align="right">37819</td>
-<td align="right">11602</td>
-<td align="right">30.7</td>
+<td align="right">35572</td>
+<td align="right">11590</td>
+<td align="right">32.6</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="even">
 <td align="left">GSM5292152</td>
-<td align="right">33970</td>
-<td align="right">5836</td>
-<td align="right">17.2</td>
+<td align="right">28861</td>
+<td align="right">6136</td>
+<td align="right">21.3</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="odd">
 <td align="left">GSM5292153</td>
-<td align="right">35151</td>
-<td align="right">8837</td>
-<td align="right">25.1</td>
+<td align="right">31501</td>
+<td align="right">8785</td>
+<td align="right">27.9</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="even">
 <td align="left">GSM5292154</td>
-<td align="right">35114</td>
-<td align="right">7581</td>
-<td align="right">21.6</td>
+<td align="right">27430</td>
+<td align="right">7629</td>
+<td align="right">27.8</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="odd">
 <td align="left">GSM5292155</td>
-<td align="right">36153</td>
-<td align="right">7526</td>
-<td align="right">20.8</td>
+<td align="right">35006</td>
+<td align="right">7504</td>
+<td align="right">21.4</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="even">
 <td align="left">GSM5292156</td>
-<td align="right">34555</td>
-<td align="right">9000</td>
-<td align="right">26.0</td>
+<td align="right">34858</td>
+<td align="right">9092</td>
+<td align="right">26.1</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="odd">
 <td align="left">GSM5292157</td>
-<td align="right">40829</td>
-<td align="right">9877</td>
-<td align="right">24.2</td>
+<td align="right">39091</td>
+<td align="right">9884</td>
+<td align="right">25.3</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="even">
 <td align="left">GSM5292158</td>
-<td align="right">37305</td>
-<td align="right">11266</td>
-<td align="right">30.2</td>
+<td align="right">37769</td>
+<td align="right">10259</td>
+<td align="right">27.2</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="odd">
 <td align="left">GSM5292159</td>
-<td align="right">28882</td>
-<td align="right">8232</td>
-<td align="right">28.5</td>
-<td align="left">FALSE</td>
-</tr>
-<tr class="even">
-<td align="left">GSM5292160</td>
-<td align="right">40863</td>
-<td align="right">15402</td>
-<td align="right">37.7</td>
-<td align="left">FALSE</td>
-</tr>
-<tr class="odd">
-<td align="left">GSM5292161</td>
-<td align="right">30376</td>
-<td align="right">9463</td>
-<td align="right">31.2</td>
-<td align="left">FALSE</td>
-</tr>
-<tr class="even">
-<td align="left">GSM5292162</td>
-<td align="right">33760</td>
-<td align="right">11168</td>
-<td align="right">33.1</td>
-<td align="left">FALSE</td>
-</tr>
-<tr class="odd">
-<td align="left">GSM5292163</td>
-<td align="right">38375</td>
-<td align="right">15452</td>
-<td align="right">40.3</td>
-<td align="left">FALSE</td>
-</tr>
-<tr class="even">
-<td align="left">GSM5292164</td>
-<td align="right">38757</td>
-<td align="right">13156</td>
-<td align="right">33.9</td>
-<td align="left">FALSE</td>
-</tr>
-<tr class="odd">
-<td align="left">GSM5292165</td>
-<td align="right">35933</td>
-<td align="right">14462</td>
-<td align="right">40.2</td>
-<td align="left">FALSE</td>
-</tr>
-<tr class="even">
-<td align="left">GSM5292166</td>
-<td align="right">31982</td>
-<td align="right">10335</td>
-<td align="right">32.3</td>
-<td align="left">FALSE</td>
-</tr>
-<tr class="odd">
-<td align="left">GSM5292167</td>
-<td align="right">29697</td>
-<td align="right">8779</td>
-<td align="right">29.6</td>
-<td align="left">FALSE</td>
-</tr>
-<tr class="even">
-<td align="left">GSM5292168</td>
-<td align="right">27530</td>
-<td align="right">4241</td>
-<td align="right">15.4</td>
-<td align="left">FALSE</td>
-</tr>
-<tr class="odd">
-<td align="left">GSM5292169</td>
-<td align="right">25636</td>
-<td align="right">10110</td>
-<td align="right">39.4</td>
-<td align="left">FALSE</td>
-</tr>
-<tr class="even">
-<td align="left">GSM5292170</td>
-<td align="right">28106</td>
-<td align="right">4603</td>
-<td align="right">16.4</td>
-<td align="left">FALSE</td>
-</tr>
-<tr class="odd">
-<td align="left">GSM5292171</td>
-<td align="right">26013</td>
-<td align="right">3370</td>
-<td align="right">13.0</td>
-<td align="left">FALSE</td>
-</tr>
-<tr class="even">
-<td align="left">GSM5292172</td>
-<td align="right">31901</td>
-<td align="right">5743</td>
-<td align="right">18.0</td>
-<td align="left">FALSE</td>
-</tr>
-<tr class="odd">
-<td align="left">GSM5292173</td>
-<td align="right">27815</td>
-<td align="right">5683</td>
-<td align="right">20.4</td>
-<td align="left">FALSE</td>
-</tr>
-<tr class="even">
-<td align="left">GSM5292174</td>
-<td align="right">32868</td>
-<td align="right">8040</td>
-<td align="right">24.5</td>
-<td align="left">FALSE</td>
-</tr>
-<tr class="odd">
-<td align="left">GSM5292175</td>
-<td align="right">35862</td>
-<td align="right">8644</td>
-<td align="right">24.1</td>
-<td align="left">FALSE</td>
-</tr>
-<tr class="even">
-<td align="left">GSM5292176</td>
-<td align="right">30626</td>
-<td align="right">9818</td>
-<td align="right">32.1</td>
-<td align="left">FALSE</td>
-</tr>
-<tr class="odd">
-<td align="left">GSM5292177</td>
-<td align="right">27604</td>
-<td align="right">5668</td>
-<td align="right">20.5</td>
-<td align="left">FALSE</td>
-</tr>
-<tr class="even">
-<td align="left">GSM5292178</td>
-<td align="right">34758</td>
-<td align="right">7913</td>
-<td align="right">22.8</td>
-<td align="left">FALSE</td>
-</tr>
-<tr class="odd">
-<td align="left">GSM5292179</td>
-<td align="right">24487</td>
-<td align="right">7138</td>
+<td align="right">28981</td>
+<td align="right">8474</td>
 <td align="right">29.2</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="even">
+<td align="left">GSM5292160</td>
+<td align="right">41791</td>
+<td align="right">15474</td>
+<td align="right">37.0</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="odd">
+<td align="left">GSM5292161</td>
+<td align="right">30112</td>
+<td align="right">9173</td>
+<td align="right">30.5</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="even">
+<td align="left">GSM5292162</td>
+<td align="right">33137</td>
+<td align="right">11108</td>
+<td align="right">33.5</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="odd">
+<td align="left">GSM5292163</td>
+<td align="right">37856</td>
+<td align="right">15484</td>
+<td align="right">40.9</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="even">
+<td align="left">GSM5292164</td>
+<td align="right">38376</td>
+<td align="right">13145</td>
+<td align="right">34.3</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="odd">
+<td align="left">GSM5292165</td>
+<td align="right">34933</td>
+<td align="right">14301</td>
+<td align="right">40.9</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="even">
+<td align="left">GSM5292166</td>
+<td align="right">30124</td>
+<td align="right">10275</td>
+<td align="right">34.1</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="odd">
+<td align="left">GSM5292167</td>
+<td align="right">26142</td>
+<td align="right">8328</td>
+<td align="right">31.9</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="even">
+<td align="left">GSM5292168</td>
+<td align="right">26744</td>
+<td align="right">4197</td>
+<td align="right">15.7</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="odd">
+<td align="left">GSM5292169</td>
+<td align="right">25354</td>
+<td align="right">10055</td>
+<td align="right">39.7</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="even">
+<td align="left">GSM5292170</td>
+<td align="right">27373</td>
+<td align="right">4570</td>
+<td align="right">16.7</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="odd">
+<td align="left">GSM5292171</td>
+<td align="right">26388</td>
+<td align="right">3504</td>
+<td align="right">13.3</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="even">
+<td align="left">GSM5292172</td>
+<td align="right">27986</td>
+<td align="right">5789</td>
+<td align="right">20.7</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="odd">
+<td align="left">GSM5292173</td>
+<td align="right">29094</td>
+<td align="right">5814</td>
+<td align="right">20.0</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="even">
+<td align="left">GSM5292174</td>
+<td align="right">29332</td>
+<td align="right">8097</td>
+<td align="right">27.6</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="odd">
+<td align="left">GSM5292175</td>
+<td align="right">31858</td>
+<td align="right">8703</td>
+<td align="right">27.3</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="even">
+<td align="left">GSM5292176</td>
+<td align="right">29058</td>
+<td align="right">9837</td>
+<td align="right">33.9</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="odd">
+<td align="left">GSM5292177</td>
+<td align="right">29416</td>
+<td align="right">5628</td>
+<td align="right">19.1</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="even">
+<td align="left">GSM5292178</td>
+<td align="right">32344</td>
+<td align="right">7758</td>
+<td align="right">24.0</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="odd">
+<td align="left">GSM5292179</td>
+<td align="right">25239</td>
+<td align="right">7285</td>
+<td align="right">28.9</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="even">
 <td align="left">GSM5292180</td>
-<td align="right">35542</td>
-<td align="right">8810</td>
-<td align="right">24.8</td>
+<td align="right">34941</td>
+<td align="right">8817</td>
+<td align="right">25.2</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="odd">
 <td align="left">GSM5292181</td>
-<td align="right">33774</td>
-<td align="right">7517</td>
-<td align="right">22.3</td>
-<td align="left">FALSE</td>
-</tr>
-<tr class="even">
-<td align="left">GSM5292182</td>
-<td align="right">27916</td>
-<td align="right">3716</td>
-<td align="right">13.3</td>
-<td align="left">FALSE</td>
-</tr>
-<tr class="odd">
-<td align="left">GSM5292183</td>
-<td align="right">13008</td>
-<td align="right">1856</td>
-<td align="right">14.3</td>
-<td align="left">FALSE</td>
-</tr>
-<tr class="even">
-<td align="left">GSM5292184</td>
-<td align="right">31384</td>
-<td align="right">6391</td>
-<td align="right">20.4</td>
-<td align="left">FALSE</td>
-</tr>
-<tr class="odd">
-<td align="left">GSM5292185</td>
-<td align="right">28720</td>
-<td align="right">6241</td>
-<td align="right">21.7</td>
-<td align="left">FALSE</td>
-</tr>
-<tr class="even">
-<td align="left">GSM5292186</td>
-<td align="right">36164</td>
-<td align="right">9651</td>
-<td align="right">26.7</td>
-<td align="left">FALSE</td>
-</tr>
-<tr class="odd">
-<td align="left">GSM5292187</td>
-<td align="right">33555</td>
-<td align="right">8364</td>
-<td align="right">24.9</td>
-<td align="left">FALSE</td>
-</tr>
-<tr class="even">
-<td align="left">GSM5292188</td>
-<td align="right">34637</td>
-<td align="right">6880</td>
-<td align="right">19.9</td>
-<td align="left">FALSE</td>
-</tr>
-<tr class="odd">
-<td align="left">GSM5292189</td>
-<td align="right">37125</td>
-<td align="right">14088</td>
-<td align="right">37.9</td>
-<td align="left">FALSE</td>
-</tr>
-<tr class="even">
-<td align="left">GSM5292190</td>
-<td align="right">31745</td>
-<td align="right">7506</td>
-<td align="right">23.6</td>
-<td align="left">FALSE</td>
-</tr>
-<tr class="odd">
-<td align="left">GSM5292191</td>
-<td align="right">37785</td>
-<td align="right">9860</td>
-<td align="right">26.1</td>
-<td align="left">FALSE</td>
-</tr>
-<tr class="even">
-<td align="left">GSM5292192</td>
-<td align="right">30344</td>
-<td align="right">8945</td>
-<td align="right">29.5</td>
-<td align="left">FALSE</td>
-</tr>
-<tr class="odd">
-<td align="left">GSM5292193</td>
-<td align="right">33076</td>
-<td align="right">8060</td>
+<td align="right">30727</td>
+<td align="right">7488</td>
 <td align="right">24.4</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="even">
+<td align="left">GSM5292182</td>
+<td align="right">26428</td>
+<td align="right">4262</td>
+<td align="right">16.1</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="odd">
+<td align="left">GSM5292183</td>
+<td align="right">11321</td>
+<td align="right">1890</td>
+<td align="right">16.7</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="even">
+<td align="left">GSM5292184</td>
+<td align="right">31296</td>
+<td align="right">6468</td>
+<td align="right">20.7</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="odd">
+<td align="left">GSM5292185</td>
+<td align="right">29678</td>
+<td align="right">6268</td>
+<td align="right">21.1</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="even">
+<td align="left">GSM5292186</td>
+<td align="right">32149</td>
+<td align="right">9555</td>
+<td align="right">29.7</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="odd">
+<td align="left">GSM5292187</td>
+<td align="right">29829</td>
+<td align="right">8280</td>
+<td align="right">27.8</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="even">
+<td align="left">GSM5292188</td>
+<td align="right">34276</td>
+<td align="right">6926</td>
+<td align="right">20.2</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="odd">
+<td align="left">GSM5292189</td>
+<td align="right">30968</td>
+<td align="right">11710</td>
+<td align="right">37.8</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="even">
+<td align="left">GSM5292190</td>
+<td align="right">31173</td>
+<td align="right">7462</td>
+<td align="right">23.9</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="odd">
+<td align="left">GSM5292191</td>
+<td align="right">37592</td>
+<td align="right">9950</td>
+<td align="right">26.5</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="even">
+<td align="left">GSM5292192</td>
+<td align="right">31596</td>
+<td align="right">8749</td>
+<td align="right">27.7</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="odd">
+<td align="left">GSM5292193</td>
+<td align="right">33975</td>
+<td align="right">7980</td>
+<td align="right">23.5</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="even">
 <td align="left">GSM5292194</td>
-<td align="right">39819</td>
-<td align="right">14566</td>
-<td align="right">36.6</td>
+<td align="right">36078</td>
+<td align="right">14825</td>
+<td align="right">41.1</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="odd">
 <td align="left">GSM5292195</td>
-<td align="right">28079</td>
-<td align="right">6666</td>
-<td align="right">23.7</td>
+<td align="right">29142</td>
+<td align="right">6717</td>
+<td align="right">23.0</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="even">
 <td align="left">GSM5292196</td>
-<td align="right">35030</td>
-<td align="right">8912</td>
-<td align="right">25.4</td>
+<td align="right">33267</td>
+<td align="right">8829</td>
+<td align="right">26.5</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="odd">
 <td align="left">GSM5292197</td>
-<td align="right">37197</td>
-<td align="right">11653</td>
-<td align="right">31.3</td>
+<td align="right">37634</td>
+<td align="right">11727</td>
+<td align="right">31.2</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="even">
 <td align="left">GSM5292198</td>
-<td align="right">26739</td>
-<td align="right">9722</td>
-<td align="right">36.4</td>
+<td align="right">25831</td>
+<td align="right">10021</td>
+<td align="right">38.8</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="odd">
 <td align="left">GSM5292199</td>
-<td align="right">36340</td>
-<td align="right">9856</td>
-<td align="right">27.1</td>
+<td align="right">34222</td>
+<td align="right">9824</td>
+<td align="right">28.7</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="even">
 <td align="left">GSM5292200</td>
-<td align="right">33537</td>
-<td align="right">9522</td>
-<td align="right">28.4</td>
+<td align="right">33219</td>
+<td align="right">9893</td>
+<td align="right">29.8</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="odd">
 <td align="left">GSM5292201</td>
-<td align="right">34889</td>
-<td align="right">7267</td>
-<td align="right">20.8</td>
+<td align="right">34513</td>
+<td align="right">7323</td>
+<td align="right">21.2</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="even">
 <td align="left">GSM5292202</td>
-<td align="right">34340</td>
-<td align="right">8527</td>
-<td align="right">24.8</td>
+<td align="right">30277</td>
+<td align="right">8564</td>
+<td align="right">28.3</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="odd">
 <td align="left">GSM5292203</td>
-<td align="right">28656</td>
-<td align="right">6256</td>
-<td align="right">21.8</td>
+<td align="right">27895</td>
+<td align="right">6210</td>
+<td align="right">22.3</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="even">
 <td align="left">GSM5292204</td>
-<td align="right">28264</td>
-<td align="right">5792</td>
-<td align="right">20.5</td>
+<td align="right">27585</td>
+<td align="right">5770</td>
+<td align="right">20.9</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="odd">
 <td align="left">GSM5292205</td>
-<td align="right">33974</td>
-<td align="right">8918</td>
-<td align="right">26.2</td>
+<td align="right">26799</td>
+<td align="right">9025</td>
+<td align="right">33.7</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="even">
 <td align="left">GSM5292206</td>
-<td align="right">24306</td>
-<td align="right">5001</td>
-<td align="right">20.6</td>
+<td align="right">27610</td>
+<td align="right">4780</td>
+<td align="right">17.3</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="odd">
 <td align="left">GSM5292207</td>
-<td align="right">26218</td>
-<td align="right">4257</td>
-<td align="right">16.2</td>
+<td align="right">26655</td>
+<td align="right">13088</td>
+<td align="right">49.1</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="even">
 <td align="left">GSM5292208</td>
-<td align="right">35771</td>
-<td align="right">9686</td>
-<td align="right">27.1</td>
+<td align="right">28005</td>
+<td align="right">12605</td>
+<td align="right">45.0</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="odd">
 <td align="left">SRR27882073</td>
-<td align="right">29280</td>
-<td align="right">8385</td>
-<td align="right">28.6</td>
+<td align="right">26230</td>
+<td align="right">8198</td>
+<td align="right">31.3</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="even">
 <td align="left">SRR27882074</td>
-<td align="right">33844</td>
-<td align="right">10155</td>
-<td align="right">30.0</td>
+<td align="right">31360</td>
+<td align="right">10014</td>
+<td align="right">31.9</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="odd">
 <td align="left">SRR27882075</td>
-<td align="right">40876</td>
-<td align="right">18327</td>
-<td align="right">44.8</td>
+<td align="right">69945</td>
+<td align="right">18514</td>
+<td align="right">26.5</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="even">
 <td align="left">SRR27882077</td>
-<td align="right">39344</td>
-<td align="right">16662</td>
-<td align="right">42.3</td>
+<td align="right">37352</td>
+<td align="right">16773</td>
+<td align="right">44.9</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="odd">
 <td align="left">SRR27882078</td>
-<td align="right">36400</td>
-<td align="right">11305</td>
-<td align="right">31.1</td>
+<td align="right">35330</td>
+<td align="right">11359</td>
+<td align="right">32.2</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="even">
 <td align="left">SRR27882079</td>
-<td align="right">36652</td>
-<td align="right">12050</td>
-<td align="right">32.9</td>
+<td align="right">36614</td>
+<td align="right">11791</td>
+<td align="right">32.2</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="odd">
 <td align="left">SRR27882080</td>
-<td align="right">34560</td>
-<td align="right">12622</td>
-<td align="right">36.5</td>
+<td align="right">24962</td>
+<td align="right">12588</td>
+<td align="right">50.4</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="even">
 <td align="left">SRR27882081</td>
-<td align="right">33960</td>
-<td align="right">11481</td>
-<td align="right">33.8</td>
+<td align="right">31471</td>
+<td align="right">10992</td>
+<td align="right">34.9</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="odd">
 <td align="left">SRR27882082</td>
-<td align="right">35856</td>
-<td align="right">14312</td>
-<td align="right">39.9</td>
+<td align="right">32743</td>
+<td align="right">14188</td>
+<td align="right">43.3</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="even">
 <td align="left">SRR27882084</td>
-<td align="right">39543</td>
-<td align="right">7860</td>
-<td align="right">19.9</td>
+<td align="right">33279</td>
+<td align="right">7989</td>
+<td align="right">24.0</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="odd">
 <td align="left">SRR27882085</td>
-<td align="right">40989</td>
-<td align="right">8579</td>
-<td align="right">20.9</td>
-<td align="left">FALSE</td>
+<td align="right">34405</td>
+<td align="right">33077</td>
+<td align="right">96.1</td>
+<td align="left">TRUE</td>
 </tr>
 <tr class="even">
 <td align="left">SRR27882086</td>
-<td align="right">41889</td>
-<td align="right">9570</td>
-<td align="right">22.8</td>
+<td align="right">40943</td>
+<td align="right">9635</td>
+<td align="right">23.5</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="odd">
 <td align="left">SRR27882088</td>
-<td align="right">42788</td>
-<td align="right">9514</td>
-<td align="right">22.2</td>
+<td align="right">41760</td>
+<td align="right">9529</td>
+<td align="right">22.8</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="even">
 <td align="left">SRR27882089</td>
-<td align="right">41816</td>
-<td align="right">8876</td>
-<td align="right">21.2</td>
+<td align="right">39837</td>
+<td align="right">8890</td>
+<td align="right">22.3</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="odd">
 <td align="left">SRR27882090</td>
-<td align="right">41326</td>
-<td align="right">9341</td>
-<td align="right">22.6</td>
+<td align="right">36653</td>
+<td align="right">9247</td>
+<td align="right">25.2</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="even">
 <td align="left">SRR27882091</td>
-<td align="right">45593</td>
-<td align="right">13498</td>
-<td align="right">29.6</td>
+<td align="right">38851</td>
+<td align="right">13462</td>
+<td align="right">34.7</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="odd">
 <td align="left">SRR27882092</td>
-<td align="right">44460</td>
-<td align="right">14009</td>
-<td align="right">31.5</td>
+<td align="right">42252</td>
+<td align="right">14137</td>
+<td align="right">33.5</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="even">
 <td align="left">SRR27882093</td>
-<td align="right">44478</td>
-<td align="right">13993</td>
-<td align="right">31.5</td>
+<td align="right">41575</td>
+<td align="right">13862</td>
+<td align="right">33.3</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="odd">
 <td align="left">SRR27882094</td>
-<td align="right">45151</td>
-<td align="right">12893</td>
-<td align="right">28.6</td>
+<td align="right">43538</td>
+<td align="right">12870</td>
+<td align="right">29.6</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="even">
 <td align="left">SRR27882148</td>
-<td align="right">40254</td>
-<td align="right">8463</td>
-<td align="right">21.0</td>
+<td align="right">39475</td>
+<td align="right">8429</td>
+<td align="right">21.4</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="odd">
 <td align="left">SRR27882149</td>
-<td align="right">41538</td>
-<td align="right">10412</td>
+<td align="right">41488</td>
+<td align="right">10396</td>
 <td align="right">25.1</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="even">
 <td align="left">SRR27882150</td>
-<td align="right">38367</td>
-<td align="right">10916</td>
-<td align="right">28.5</td>
+<td align="right">38136</td>
+<td align="right">10683</td>
+<td align="right">28.0</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="odd">
 <td align="left">SRR27882151</td>
-<td align="right">40678</td>
-<td align="right">10083</td>
-<td align="right">24.8</td>
+<td align="right">35425</td>
+<td align="right">10350</td>
+<td align="right">29.2</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="even">
 <td align="left">SRR27882152</td>
-<td align="right">40305</td>
-<td align="right">9619</td>
-<td align="right">23.9</td>
+<td align="right">35934</td>
+<td align="right">9629</td>
+<td align="right">26.8</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="odd">
 <td align="left">SRR27882153</td>
-<td align="right">37919</td>
-<td align="right">10088</td>
-<td align="right">26.6</td>
+<td align="right">38135</td>
+<td align="right">10036</td>
+<td align="right">26.3</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="even">
 <td align="left">SRR27882154</td>
-<td align="right">40897</td>
-<td align="right">12161</td>
-<td align="right">29.7</td>
+<td align="right">37833</td>
+<td align="right">12156</td>
+<td align="right">32.1</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="odd">
 <td align="left">SRR27882156</td>
-<td align="right">40536</td>
-<td align="right">10797</td>
-<td align="right">26.6</td>
+<td align="right">38310</td>
+<td align="right">10412</td>
+<td align="right">27.2</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="even">
 <td align="left">SRR27882157</td>
-<td align="right">40451</td>
-<td align="right">10470</td>
-<td align="right">25.9</td>
+<td align="right">40452</td>
+<td align="right">10828</td>
+<td align="right">26.8</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="odd">
 <td align="left">SRR27882158</td>
-<td align="right">37214</td>
-<td align="right">8806</td>
-<td align="right">23.7</td>
+<td align="right">36824</td>
+<td align="right">8754</td>
+<td align="right">23.8</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="even">
 <td align="left">SRR27882159</td>
-<td align="right">35887</td>
-<td align="right">9297</td>
+<td align="right">37058</td>
+<td align="right">9584</td>
 <td align="right">25.9</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="odd">
 <td align="left">SRR27882160</td>
-<td align="right">35410</td>
-<td align="right">10892</td>
-<td align="right">30.8</td>
+<td align="right">33735</td>
+<td align="right">10945</td>
+<td align="right">32.4</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="even">
 <td align="left">SRR27882161</td>
-<td align="right">29457</td>
-<td align="right">7371</td>
-<td align="right">25.0</td>
+<td align="right">27066</td>
+<td align="right">7484</td>
+<td align="right">27.7</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="odd">
 <td align="left">SRR27882162</td>
-<td align="right">6287</td>
-<td align="right">1703</td>
-<td align="right">27.1</td>
+<td align="right">15334</td>
+<td align="right">1900</td>
+<td align="right">12.4</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="even">
 <td align="left">SRR27882163</td>
-<td align="right">38995</td>
-<td align="right">14087</td>
-<td align="right">36.1</td>
+<td align="right">36436</td>
+<td align="right">14079</td>
+<td align="right">38.6</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="odd">
 <td align="left">SRR27882164</td>
-<td align="right">44100</td>
-<td align="right">16831</td>
-<td align="right">38.2</td>
+<td align="right">42312</td>
+<td align="right">16930</td>
+<td align="right">40.0</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="even">
 <td align="left">SRR27882165</td>
-<td align="right">31510</td>
-<td align="right">12266</td>
-<td align="right">38.9</td>
+<td align="right">31511</td>
+<td align="right">12216</td>
+<td align="right">38.8</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="odd">
 <td align="left">SRR27882166</td>
-<td align="right">31296</td>
-<td align="right">7292</td>
-<td align="right">23.3</td>
+<td align="right">28767</td>
+<td align="right">7299</td>
+<td align="right">25.4</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="even">
 <td align="left">SRR27882167</td>
-<td align="right">35618</td>
-<td align="right">10898</td>
-<td align="right">30.6</td>
+<td align="right">31468</td>
+<td align="right">10791</td>
+<td align="right">34.3</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="odd">
 <td align="left">SRR27882168</td>
-<td align="right">32262</td>
-<td align="right">11076</td>
-<td align="right">34.3</td>
+<td align="right">35957</td>
+<td align="right">10866</td>
+<td align="right">30.2</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="even">
 <td align="left">SRR27882169</td>
-<td align="right">35378</td>
-<td align="right">14293</td>
-<td align="right">40.4</td>
+<td align="right">31854</td>
+<td align="right">14181</td>
+<td align="right">44.5</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="odd">
 <td align="left">SRR27882170</td>
-<td align="right">29529</td>
-<td align="right">12479</td>
-<td align="right">42.3</td>
+<td align="right">29067</td>
+<td align="right">12146</td>
+<td align="right">41.8</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="even">
 <td align="left">SRR27882171</td>
-<td align="right">38752</td>
-<td align="right">15852</td>
-<td align="right">40.9</td>
+<td align="right">36083</td>
+<td align="right">15901</td>
+<td align="right">44.1</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="odd">
 <td align="left">SRR27882172</td>
-<td align="right">29158</td>
-<td align="right">18812</td>
-<td align="right">64.5</td>
+<td align="right">34371</td>
+<td align="right">18640</td>
+<td align="right">54.2</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="even">
 <td align="left">SRR27882173</td>
-<td align="right">35731</td>
-<td align="right">11511</td>
-<td align="right">32.2</td>
+<td align="right">24651</td>
+<td align="right">11610</td>
+<td align="right">47.1</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="odd">
 <td align="left">SRR27882174</td>
-<td align="right">38376</td>
-<td align="right">11363</td>
-<td align="right">29.6</td>
+<td align="right">34506</td>
+<td align="right">11152</td>
+<td align="right">32.3</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="even">
 <td align="left">SRR27882175</td>
-<td align="right">27856</td>
-<td align="right">6665</td>
-<td align="right">23.9</td>
+<td align="right">24976</td>
+<td align="right">6592</td>
+<td align="right">26.4</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="odd">
 <td align="left">SRR27882177</td>
-<td align="right">34173</td>
-<td align="right">13445</td>
-<td align="right">39.3</td>
+<td align="right">32531</td>
+<td align="right">13222</td>
+<td align="right">40.6</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="even">
 <td align="left">SRR27882178</td>
-<td align="right">35427</td>
-<td align="right">14195</td>
-<td align="right">40.1</td>
+<td align="right">32832</td>
+<td align="right">14141</td>
+<td align="right">43.1</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="odd">
 <td align="left">SRR27882179</td>
-<td align="right">34644</td>
-<td align="right">11646</td>
-<td align="right">33.6</td>
+<td align="right">30864</td>
+<td align="right">11439</td>
+<td align="right">37.1</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="even">
 <td align="left">SRR27882180</td>
-<td align="right">41815</td>
-<td align="right">19204</td>
-<td align="right">45.9</td>
+<td align="right">39791</td>
+<td align="right">21836</td>
+<td align="right">54.9</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="odd">
 <td align="left">SRR27882181</td>
-<td align="right">38825</td>
-<td align="right">16311</td>
-<td align="right">42.0</td>
+<td align="right">36169</td>
+<td align="right">16070</td>
+<td align="right">44.4</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="even">
 <td align="left">SRR27882182</td>
-<td align="right">38542</td>
-<td align="right">13042</td>
-<td align="right">33.8</td>
+<td align="right">25971</td>
+<td align="right">20896</td>
+<td align="right">80.5</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="odd">
 <td align="left">SRR27882183</td>
-<td align="right">33905</td>
-<td align="right">22026</td>
-<td align="right">65.0</td>
+<td align="right">13088</td>
+<td align="right">7077</td>
+<td align="right">54.1</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="even">
 <td align="left">SRR27882185</td>
-<td align="right">42864</td>
-<td align="right">15173</td>
-<td align="right">35.4</td>
+<td align="right">41230</td>
+<td align="right">15195</td>
+<td align="right">36.9</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="odd">
 <td align="left">SRR27882186</td>
-<td align="right">37651</td>
-<td align="right">9973</td>
-<td align="right">26.5</td>
+<td align="right">34417</td>
+<td align="right">10070</td>
+<td align="right">29.3</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="even">
 <td align="left">SRR27882187</td>
-<td align="right">40324</td>
-<td align="right">10414</td>
-<td align="right">25.8</td>
+<td align="right">37493</td>
+<td align="right">10384</td>
+<td align="right">27.7</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="odd">
 <td align="left">SRR27882188</td>
-<td align="right">34575</td>
-<td align="right">8310</td>
-<td align="right">24.0</td>
+<td align="right">32976</td>
+<td align="right">8278</td>
+<td align="right">25.1</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="even">
 <td align="left">SRR27882189</td>
-<td align="right">41612</td>
-<td align="right">37137</td>
-<td align="right">89.2</td>
+<td align="right">55105</td>
+<td align="right">37584</td>
+<td align="right">68.2</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="odd">
 <td align="left">SRR27882190</td>
 <td align="right">85000</td>
-<td align="right">69389</td>
-<td align="right">81.6</td>
+<td align="right">66824</td>
+<td align="right">78.6</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="even">
 <td align="left">SRR27882191</td>
-<td align="right">27170</td>
-<td align="right">6038</td>
-<td align="right">22.2</td>
+<td align="right">25439</td>
+<td align="right">6119</td>
+<td align="right">24.1</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="odd">
 <td align="left">SRR27882192</td>
-<td align="right">30063</td>
-<td align="right">6396</td>
-<td align="right">21.3</td>
+<td align="right">29984</td>
+<td align="right">6291</td>
+<td align="right">21.0</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="even">
 <td align="left">SRR27882193</td>
-<td align="right">30288</td>
-<td align="right">6841</td>
-<td align="right">22.6</td>
+<td align="right">28057</td>
+<td align="right">6804</td>
+<td align="right">24.3</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="odd">
 <td align="left">SRR27882194</td>
-<td align="right">30397</td>
-<td align="right">5340</td>
-<td align="right">17.6</td>
+<td align="right">26242</td>
+<td align="right">5411</td>
+<td align="right">20.6</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="even">
 <td align="left">SRR27882196</td>
-<td align="right">27661</td>
-<td align="right">5464</td>
-<td align="right">19.8</td>
+<td align="right">24738</td>
+<td align="right">5410</td>
+<td align="right">21.9</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="odd">
 <td align="left">SRR27882197</td>
-<td align="right">27852</td>
-<td align="right">5832</td>
-<td align="right">20.9</td>
+<td align="right">27501</td>
+<td align="right">5659</td>
+<td align="right">20.6</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="even">
 <td align="left">SRR27882198</td>
-<td align="right">27794</td>
-<td align="right">5476</td>
-<td align="right">19.7</td>
+<td align="right">24600</td>
+<td align="right">5335</td>
+<td align="right">21.7</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="odd">
 <td align="left">SRR27882199</td>
-<td align="right">47047</td>
-<td align="right">28539</td>
-<td align="right">60.7</td>
+<td align="right">58583</td>
+<td align="right">28649</td>
+<td align="right">48.9</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="even">
 <td align="left">SRR27882200</td>
-<td align="right">41117</td>
-<td align="right">11334</td>
-<td align="right">27.6</td>
+<td align="right">37704</td>
+<td align="right">11465</td>
+<td align="right">30.4</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="odd">
 <td align="left">SRR27882201</td>
-<td align="right">40758</td>
-<td align="right">14323</td>
-<td align="right">35.1</td>
+<td align="right">38826</td>
+<td align="right">14470</td>
+<td align="right">37.3</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="even">
 <td align="left">SRR27882202</td>
-<td align="right">33113</td>
-<td align="right">8251</td>
-<td align="right">24.9</td>
+<td align="right">24484</td>
+<td align="right">8248</td>
+<td align="right">33.7</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="odd">
 <td align="left">SRR27882203</td>
-<td align="right">21813</td>
-<td align="right">5242</td>
-<td align="right">24.0</td>
-<td align="left">FALSE</td>
-</tr>
-<tr class="even">
-<td align="left">SRR27882204</td>
-<td align="right">41305</td>
-<td align="right">15855</td>
-<td align="right">38.4</td>
-<td align="left">FALSE</td>
-</tr>
-<tr class="odd">
-<td align="left">SRR27882205</td>
-<td align="right">42521</td>
-<td align="right">10151</td>
+<td align="right">24566</td>
+<td align="right">5869</td>
 <td align="right">23.9</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="even">
+<td align="left">SRR27882204</td>
+<td align="right">37016</td>
+<td align="right">15805</td>
+<td align="right">42.7</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="odd">
+<td align="left">SRR27882205</td>
+<td align="right">44760</td>
+<td align="right">10389</td>
+<td align="right">23.2</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="even">
 <td align="left">SRR27882207</td>
-<td align="right">33634</td>
-<td align="right">8062</td>
-<td align="right">24.0</td>
+<td align="right">31283</td>
+<td align="right">7973</td>
+<td align="right">25.5</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="odd">
 <td align="left">SRR27882208</td>
-<td align="right">40549</td>
-<td align="right">10146</td>
+<td align="right">40109</td>
+<td align="right">10021</td>
 <td align="right">25.0</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="even">
 <td align="left">SRR27882209</td>
-<td align="right">32569</td>
-<td align="right">9768</td>
-<td align="right">30.0</td>
+<td align="right">30751</td>
+<td align="right">9881</td>
+<td align="right">32.1</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="odd">
 <td align="left">SRR27882210</td>
-<td align="right">32448</td>
-<td align="right">6535</td>
-<td align="right">20.1</td>
+<td align="right">28743</td>
+<td align="right">6488</td>
+<td align="right">22.6</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="even">
 <td align="left">SRR27882211</td>
-<td align="right">36596</td>
-<td align="right">9993</td>
-<td align="right">27.3</td>
+<td align="right">34547</td>
+<td align="right">9933</td>
+<td align="right">28.8</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="odd">
 <td align="left">SRR27882212</td>
-<td align="right">39104</td>
-<td align="right">10227</td>
-<td align="right">26.2</td>
+<td align="right">36228</td>
+<td align="right">10224</td>
+<td align="right">28.2</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="even">
 <td align="left">SRR27882213</td>
-<td align="right">36336</td>
-<td align="right">9662</td>
-<td align="right">26.6</td>
+<td align="right">26546</td>
+<td align="right">19748</td>
+<td align="right">74.4</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="odd">
 <td align="left">SRR27882214</td>
-<td align="right">32912</td>
-<td align="right">8011</td>
-<td align="right">24.3</td>
+<td align="right">33686</td>
+<td align="right">7996</td>
+<td align="right">23.7</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="even">
 <td align="left">SRR27882215</td>
-<td align="right">34203</td>
-<td align="right">7496</td>
-<td align="right">21.9</td>
+<td align="right">32399</td>
+<td align="right">7457</td>
+<td align="right">23.0</td>
 <td align="left">FALSE</td>
 </tr>
 <tr class="odd">
 <td align="left">SRR27882216</td>
-<td align="right">40307</td>
-<td align="right">10338</td>
-<td align="right">25.6</td>
+<td align="right">38259</td>
+<td align="right">10330</td>
+<td align="right">27.0</td>
 <td align="left">FALSE</td>
 </tr>
 </tbody>
@@ -2290,229 +2292,228 @@ exceeded % were excluded from further analysis.</p>
 ##  collate  en_US.UTF-8
 ##  ctype    en_US.UTF-8
 ##  tz       Europe/Zurich
-##  date     2026-03-04
-##  pandoc   3.8.2.1 @ /home/macnairw/packages/scprocess/.snakemake/conda/fd31be42acf0c42e462db0f4d9adae50_/bin/ (via rmarkdown)
+##  date     2026-12-10
+##  pandoc   3.14 @ /projects/site/pred/neurogenomics/users/kodermam/scprocess/.snakemake/conda/374cdcb04928e496674b276089e39a1f_/bin/ (via rmarkdown)
 ##  quarto   NA
 ## 
 ## ─ Packages ───────────────────────────────────────────────────────────────────
 ##  package              * version    date (UTC) lib source
-##  abind                  1.4-5      2016-07-21 [2] CRAN (R 4.3.3)
-##  assertthat           * 0.2.1      2019-03-21 [2] CRAN (R 4.3.3)
-##  beachmat               2.18.0     2023-10-24 [2] Bioconductor
-##  beeswarm               0.4.0      2021-06-01 [2] CRAN (R 4.3.3)
-##  Biobase              * 2.62.0     2023-10-24 [2] Bioconductor
-##  BiocGenerics         * 0.48.1     2023-11-01 [2] Bioconductor
-##  BiocManager            1.30.26    2025-06-05 [2] CRAN (R 4.3.3)
-##  BiocParallel         * 1.36.0     2023-10-24 [2] Bioconductor
-##  BiocStyle            * 2.30.0     2023-10-24 [2] Bioconductor
-##  bitops                 1.0-9      2024-10-03 [2] CRAN (R 4.3.3)
-##  bookdown               0.44       2025-08-21 [2] CRAN (R 4.3.3)
-##  bslib                  0.9.0      2025-01-30 [2] CRAN (R 4.3.3)
-##  ca                     0.71.1     2020-01-24 [2] CRAN (R 4.3.3)
-##  cachem                 1.1.0      2024-05-16 [2] CRAN (R 4.3.3)
-##  callr                  3.7.6      2024-03-25 [2] CRAN (R 4.3.3)
-##  cellranger             1.1.0      2016-07-27 [2] CRAN (R 4.3.3)
-##  circlize             * 0.4.16     2024-02-20 [2] CRAN (R 4.3.3)
-##  cli                    3.6.5      2025-04-23 [2] CRAN (R 4.3.3)
-##  clue                   0.3-66     2024-11-13 [2] CRAN (R 4.3.3)
-##  cluster                2.1.8.1    2025-03-12 [2] CRAN (R 4.3.3)
-##  codetools              0.2-20     2024-03-31 [2] CRAN (R 4.3.3)
-##  colorspace             2.1-1      2024-07-26 [2] CRAN (R 4.3.3)
-##  combinat               0.0-8      2012-10-29 [2] CRAN (R 4.3.3)
-##  ComplexHeatmap       * 2.18.0     2023-10-24 [2] Bioconductor
-##  cowplot                1.2.0      2025-07-07 [2] CRAN (R 4.3.3)
-##  crayon                 1.5.3      2024-06-20 [2] CRAN (R 4.3.3)
-##  data.table           * 1.17.8     2025-07-10 [2] CRAN (R 4.3.3)
-##  decontX              * 1.0.0      2023-10-24 [2] Bioconductor
-##  DelayedArray           0.28.0     2023-10-24 [2] Bioconductor
-##  DelayedMatrixStats     1.24.0     2023-10-24 [2] Bioconductor
-##  deldir                 2.0-4      2024-02-28 [2] CRAN (R 4.3.3)
-##  DEoptimR               1.1-4      2025-07-27 [2] CRAN (R 4.3.3)
-##  devtools               2.4.5      2022-10-11 [2] CRAN (R 4.3.3)
-##  digest                 0.6.37     2024-08-19 [2] CRAN (R 4.3.3)
-##  doParallel             1.0.17     2022-02-07 [2] CRAN (R 4.3.3)
-##  dotCall64              1.2        2024-10-04 [2] CRAN (R 4.3.3)
-##  dplyr                * 1.1.4      2023-11-17 [2] CRAN (R 4.3.3)
-##  dqrng                  0.3.2      2023-11-29 [2] CRAN (R 4.3.3)
-##  DropletUtils         * 1.22.0     2023-10-24 [2] Bioconductor
-##  edgeR                  4.0.16     2024-02-18 [2] Bioconductor 3.18 (R 4.3.3)
-##  ellipsis               0.3.2      2021-04-29 [2] CRAN (R 4.3.3)
-##  evaluate               1.0.5      2025-08-27 [2] CRAN (R 4.3.3)
-##  farver                 2.1.2      2024-05-13 [2] CRAN (R 4.3.3)
-##  fastDummies            1.7.5      2025-01-20 [2] CRAN (R 4.3.3)
-##  fastmap                1.2.0      2024-05-15 [2] CRAN (R 4.3.3)
-##  fitdistrplus           1.2-4      2025-07-03 [2] CRAN (R 4.3.3)
-##  forcats              * 1.0.0      2023-01-29 [2] CRAN (R 4.3.3)
-##  foreach                1.5.2      2022-02-02 [2] CRAN (R 4.3.3)
-##  fs                     1.6.6      2025-04-12 [2] CRAN (R 4.3.3)
-##  future                 1.67.0     2025-07-29 [2] CRAN (R 4.3.3)
-##  future.apply           1.20.0     2025-06-06 [2] CRAN (R 4.3.3)
-##  generics               0.1.4      2025-05-09 [2] CRAN (R 4.3.3)
-##  GenomeInfoDb         * 1.38.1     2023-11-08 [2] Bioconductor
-##  GenomeInfoDbData       1.2.11     2026-02-17 [2] Bioconductor
-##  GenomicRanges        * 1.54.1     2023-10-29 [2] Bioconductor
-##  GetoptLong             1.0.5      2020-12-15 [2] CRAN (R 4.3.3)
-##  getPass                0.2-4      2023-12-10 [2] CRAN (R 4.3.3)
-##  ggbeeswarm           * 0.7.2      2023-04-29 [2] CRAN (R 4.3.3)
-##  ggh4x                * 0.3.1      2025-05-30 [2] CRAN (R 4.3.3)
-##  ggplot2              * 3.5.2      2025-04-09 [2] CRAN (R 4.3.3)
-##  ggrepel              * 0.9.6      2024-09-07 [2] CRAN (R 4.3.3)
-##  ggridges               0.5.7      2025-08-27 [2] CRAN (R 4.3.3)
-##  git2r                  0.35.0     2024-10-20 [2] CRAN (R 4.3.3)
-##  GlobalOptions          0.1.2      2020-06-10 [2] CRAN (R 4.3.3)
-##  globals                0.18.0     2025-05-08 [2] CRAN (R 4.3.3)
-##  glue                   1.8.0      2024-09-30 [2] CRAN (R 4.3.3)
-##  goftest                1.2-3      2021-10-07 [2] CRAN (R 4.3.3)
-##  gridExtra            * 2.3        2017-09-09 [2] CRAN (R 4.3.3)
-##  gtable                 0.3.6      2024-10-25 [2] CRAN (R 4.3.3)
-##  HDF5Array              1.30.0     2023-10-24 [2] Bioconductor
-##  hms                    1.1.3      2023-03-21 [2] CRAN (R 4.3.3)
-##  htmltools              0.5.8.1    2024-04-04 [2] CRAN (R 4.3.3)
-##  htmlwidgets            1.6.4      2023-12-06 [2] CRAN (R 4.3.3)
-##  httpuv                 1.6.16     2025-04-16 [2] CRAN (R 4.3.3)
-##  httr                   1.4.7      2023-08-15 [2] CRAN (R 4.3.3)
-##  ica                    1.0-3      2022-07-08 [2] CRAN (R 4.3.3)
-##  igraph                 2.1.4      2025-01-23 [2] CRAN (R 4.3.3)
-##  inline                 0.3.21     2025-01-09 [2] CRAN (R 4.3.3)
-##  IRanges              * 2.36.0     2023-10-24 [2] Bioconductor
-##  irlba                  2.3.5.1    2022-10-03 [2] CRAN (R 4.3.3)
-##  iterators              1.0.14     2022-02-05 [2] CRAN (R 4.3.3)
-##  jquerylib              0.1.4      2021-04-26 [2] CRAN (R 4.3.3)
-##  jsonlite               2.0.0      2025-03-27 [2] CRAN (R 4.3.3)
-##  KernSmooth             2.23-26    2025-01-01 [2] CRAN (R 4.3.3)
-##  knitr                  1.50       2025-03-16 [2] CRAN (R 4.3.3)
-##  later                  1.4.4      2025-08-27 [2] CRAN (R 4.3.3)
-##  lattice                0.22-7     2025-04-02 [2] CRAN (R 4.3.3)
-##  lazyeval               0.2.2      2019-03-15 [2] CRAN (R 4.3.3)
-##  lifecycle              1.0.4      2023-11-07 [2] CRAN (R 4.3.3)
-##  limma                  3.58.1     2023-10-31 [2] Bioconductor
-##  listenv                0.9.1      2024-01-29 [2] CRAN (R 4.3.3)
-##  lmtest                 0.9-40     2022-03-21 [2] CRAN (R 4.3.3)
-##  locfit                 1.5-9.12   2025-03-05 [2] CRAN (R 4.3.3)
-##  loo                    2.8.0      2024-07-03 [2] CRAN (R 4.3.3)
-##  lubridate            * 1.9.4      2024-12-08 [2] CRAN (R 4.3.3)
-##  magrittr             * 2.0.3      2022-03-30 [2] CRAN (R 4.3.3)
-##  MASS                   7.3-60.0.1 2024-01-13 [2] CRAN (R 4.3.3)
-##  Matrix               * 1.6-5      2024-01-11 [2] CRAN (R 4.3.3)
-##  MatrixGenerics       * 1.14.0     2023-10-24 [2] Bioconductor
-##  matrixStats          * 1.5.0      2025-01-07 [2] CRAN (R 4.3.3)
-##  MCMCprecision          0.4.2      2025-07-22 [2] CRAN (R 4.3.3)
-##  memoise                2.0.1      2021-11-26 [2] CRAN (R 4.3.3)
-##  mime                   0.13       2025-03-17 [2] CRAN (R 4.3.3)
-##  miniUI                 0.1.2      2025-04-17 [2] CRAN (R 4.3.3)
-##  nlme                   3.1-168    2025-03-31 [2] CRAN (R 4.3.3)
-##  parallelly             1.45.1     2025-07-24 [2] CRAN (R 4.3.3)
-##  patchwork            * 1.3.2      2025-08-25 [2] CRAN (R 4.3.3)
-##  pbapply                1.7-4      2025-07-20 [2] CRAN (R 4.3.3)
-##  pillar                 1.11.0     2025-07-04 [2] CRAN (R 4.3.3)
-##  pkgbuild               1.4.8      2025-05-26 [2] CRAN (R 4.3.3)
-##  pkgconfig              2.0.3      2019-09-22 [2] CRAN (R 4.3.3)
-##  pkgload                1.4.0      2024-06-28 [2] CRAN (R 4.3.3)
-##  plotly                 4.11.0     2025-06-19 [2] CRAN (R 4.3.3)
-##  plyr                   1.8.9      2023-10-02 [2] CRAN (R 4.3.3)
-##  png                    0.1-8      2022-11-29 [2] CRAN (R 4.3.3)
-##  polyclip               1.10-7     2024-07-23 [2] CRAN (R 4.3.3)
-##  processx               3.8.6      2025-02-21 [2] CRAN (R 4.3.3)
-##  profvis                0.4.0      2024-09-20 [2] CRAN (R 4.3.3)
-##  progressr              0.15.1     2024-11-22 [2] CRAN (R 4.3.3)
-##  promises               1.3.3      2025-05-29 [2] CRAN (R 4.3.3)
-##  ps                     1.9.1      2025-04-12 [2] CRAN (R 4.3.3)
-##  purrr                * 1.1.0      2025-07-10 [2] CRAN (R 4.3.3)
-##  QuickJSR               1.8.0      2025-06-09 [2] CRAN (R 4.3.3)
-##  R.methodsS3            1.8.2      2022-06-13 [2] CRAN (R 4.3.3)
-##  R.oo                   1.27.1     2025-05-02 [2] CRAN (R 4.3.3)
-##  R.utils                2.13.0     2025-02-24 [2] CRAN (R 4.3.3)
-##  R6                     2.6.1      2025-02-15 [2] CRAN (R 4.3.3)
-##  RANN                   2.6.2      2024-08-25 [2] CRAN (R 4.3.3)
-##  RColorBrewer         * 1.1-3      2022-04-03 [2] CRAN (R 4.3.3)
-##  Rcpp                 * 1.1.0      2025-07-02 [2] CRAN (R 4.3.3)
-##  RcppAnnoy              0.0.22     2024-01-23 [2] CRAN (R 4.3.3)
-##  RcppHNSW               0.6.0      2024-02-04 [2] CRAN (R 4.3.3)
-##  RcppParallel         * 5.1.9      2024-08-19 [2] CRAN (R 4.3.3)
-##  RcppZiggurat         * 0.1.8      2025-03-30 [2] CRAN (R 4.3.3)
-##  RCurl                  1.98-1.17  2025-03-22 [2] CRAN (R 4.3.3)
-##  readr                * 2.1.5      2024-01-10 [2] CRAN (R 4.3.3)
-##  readxl               * 1.4.5      2025-03-07 [2] CRAN (R 4.3.3)
-##  registry               0.5-1      2019-03-05 [2] CRAN (R 4.3.3)
-##  remotes                2.5.0      2024-03-17 [2] CRAN (R 4.3.3)
-##  reshape2               1.4.4      2020-04-09 [2] CRAN (R 4.3.3)
-##  reticulate             1.43.0     2025-07-21 [2] CRAN (R 4.3.3)
-##  Rfast                * 2.1.0      2023-11-09 [2] CRAN (R 4.3.3)
-##  rhdf5                * 2.46.1     2023-11-29 [2] Bioconductor 3.18 (R 4.3.3)
-##  rhdf5filters           1.14.1     2023-11-06 [2] Bioconductor
-##  Rhdf5lib               1.24.0     2023-10-24 [2] Bioconductor
-##  rjson                  0.2.23     2024-09-16 [2] CRAN (R 4.3.3)
-##  rlang                  1.1.6      2025-04-11 [2] CRAN (R 4.3.3)
-##  rmarkdown              2.29       2024-11-04 [2] CRAN (R 4.3.3)
-##  rmdformats             1.0.4      2022-05-17 [2] CRAN (R 4.3.3)
-##  robustbase           * 0.99-6     2025-09-04 [2] CRAN (R 4.3.3)
-##  ROCR                   1.0-11     2020-05-02 [2] CRAN (R 4.3.3)
-##  rprojroot              2.1.1      2025-08-26 [2] CRAN (R 4.3.3)
-##  RSpectra               0.16-2     2024-07-18 [2] CRAN (R 4.3.3)
-##  rstan                  2.32.7     2025-03-10 [2] CRAN (R 4.3.3)
-##  rstantools             2.5.0      2025-09-01 [2] CRAN (R 4.3.3)
-##  rstudioapi             0.17.1     2024-10-22 [2] CRAN (R 4.3.3)
-##  Rtsne                  0.17       2023-12-07 [2] CRAN (R 4.3.3)
-##  S4Arrays               1.2.0      2023-10-24 [2] Bioconductor
-##  S4Vectors            * 0.40.2     2023-11-23 [2] Bioconductor 3.18 (R 4.3.3)
-##  sass                   0.4.10     2025-04-11 [2] CRAN (R 4.3.3)
-##  scales               * 1.4.0      2025-04-24 [2] CRAN (R 4.3.3)
-##  scattermore            1.2        2023-06-12 [2] CRAN (R 4.3.3)
-##  sctransform            0.4.2      2025-04-30 [2] CRAN (R 4.3.3)
-##  scuttle                1.12.0     2023-10-24 [2] Bioconductor
-##  seriation            * 1.5.8      2025-08-20 [2] CRAN (R 4.3.3)
-##  sessioninfo            1.2.3      2025-02-05 [2] CRAN (R 4.3.3)
-##  Seurat                 5.3.0      2025-04-23 [2] CRAN (R 4.3.3)
-##  SeuratObject           5.2.0      2025-08-27 [2] CRAN (R 4.3.3)
-##  shape                  1.4.6.1    2024-02-23 [2] CRAN (R 4.3.3)
-##  shiny                  1.11.1     2025-07-03 [2] CRAN (R 4.3.3)
-##  SingleCellExperiment * 1.24.0     2023-10-24 [2] Bioconductor
-##  sp                     2.2-0      2025-02-01 [2] CRAN (R 4.3.3)
-##  spam                   2.11-1     2025-01-20 [2] CRAN (R 4.3.3)
-##  SparseArray            1.2.2      2023-11-07 [2] Bioconductor
-##  sparseMatrixStats      1.14.0     2023-10-24 [2] Bioconductor
-##  spatstat.data          3.1-8      2025-08-18 [2] CRAN (R 4.3.3)
-##  spatstat.explore       3.5-2      2025-07-22 [2] CRAN (R 4.3.3)
-##  spatstat.geom          3.5-0      2025-07-20 [2] CRAN (R 4.3.3)
-##  spatstat.random        3.4-1      2025-05-20 [2] CRAN (R 4.3.3)
-##  spatstat.sparse        3.1-0      2024-06-21 [2] CRAN (R 4.3.3)
-##  spatstat.univar        3.1-4      2025-07-13 [2] CRAN (R 4.3.3)
-##  spatstat.utils         3.1-5      2025-07-17 [2] CRAN (R 4.3.3)
-##  StanHeaders            2.32.10    2024-07-15 [2] CRAN (R 4.3.3)
-##  statmod                1.5.0      2023-01-06 [2] CRAN (R 4.3.3)
-##  strex                * 2.0.1      2024-10-03 [2] CRAN (R 4.3.3)
-##  stringi                1.8.7      2025-03-27 [2] CRAN (R 4.3.3)
-##  stringr              * 1.5.2      2025-09-08 [2] CRAN (R 4.3.3)
-##  SummarizedExperiment * 1.32.0     2023-10-24 [2] Bioconductor
-##  survival               3.8-3      2024-12-17 [2] CRAN (R 4.3.3)
-##  tensor                 1.5.1      2025-06-17 [2] CRAN (R 4.3.3)
-##  testit               * 0.13       2021-04-14 [2] CRAN (R 4.3.3)
-##  tibble               * 3.3.0      2025-06-08 [2] CRAN (R 4.3.3)
-##  tidyr                * 1.3.1      2024-01-24 [2] CRAN (R 4.3.3)
-##  tidyselect             1.2.1      2024-03-11 [2] CRAN (R 4.3.3)
-##  tidyverse            * 2.0.0      2023-02-22 [2] CRAN (R 4.3.3)
-##  timechange             0.3.0      2024-01-18 [2] CRAN (R 4.3.3)
-##  TSP                    1.2-5      2025-05-27 [2] CRAN (R 4.3.3)
-##  tzdb                   0.5.0      2025-03-15 [2] CRAN (R 4.3.3)
-##  urlchecker             1.0.1      2021-11-30 [2] CRAN (R 4.3.3)
-##  usethis                3.2.1      2025-09-06 [2] CRAN (R 4.3.3)
-##  uwot                   0.2.3      2025-02-24 [2] CRAN (R 4.3.3)
-##  vctrs                  0.6.5      2023-12-01 [2] CRAN (R 4.3.3)
-##  vipor                  0.4.7      2023-12-18 [2] CRAN (R 4.3.3)
-##  viridis              * 0.6.5      2024-01-29 [2] CRAN (R 4.3.3)
-##  viridisLite          * 0.4.2      2023-05-02 [2] CRAN (R 4.3.3)
-##  whisker                0.4.1      2022-12-05 [2] CRAN (R 4.3.3)
-##  withr                  3.0.2      2024-10-28 [2] CRAN (R 4.3.3)
-##  workflowr            * 1.7.2      2025-08-18 [2] CRAN (R 4.3.3)
-##  xfun                   0.53       2025-08-19 [2] CRAN (R 4.3.3)
-##  xtable                 1.8-4      2019-04-21 [2] CRAN (R 4.3.3)
-##  XVector                0.42.0     2023-10-24 [2] Bioconductor
-##  yaml                 * 2.3.10     2024-07-26 [2] CRAN (R 4.3.3)
-##  zlibbioc               1.48.0     2023-10-24 [2] Bioconductor
-##  zoo                    1.8-14     2025-04-10 [2] CRAN (R 4.3.3)
+##  abind                  1.4-5      2016-07-21 [1] CRAN (R 4.3.3)
+##  assertthat           * 0.2.1      2019-03-21 [1] CRAN (R 4.3.3)
+##  beachmat               2.18.0     2023-10-24 [1] Bioconductor
+##  beeswarm               0.4.0      2021-06-01 [1] CRAN (R 4.3.3)
+##  Biobase              * 2.62.0     2023-10-24 [1] Bioconductor
+##  BiocGenerics         * 0.48.1     2023-11-01 [1] Bioconductor
+##  BiocManager            1.30.26    2025-06-05 [1] CRAN (R 4.3.3)
+##  BiocParallel         * 1.36.0     2023-10-24 [1] Bioconductor
+##  BiocStyle            * 2.30.0     2023-10-24 [1] Bioconductor
+##  bitops                 1.0-9      2024-10-03 [1] CRAN (R 4.3.3)
+##  bookdown               0.44       2025-08-21 [1] CRAN (R 4.3.3)
+##  bslib                  0.9.0      2025-01-30 [1] CRAN (R 4.3.3)
+##  ca                     0.71.1     2020-01-24 [1] CRAN (R 4.3.3)
+##  cachem                 1.1.0      2024-05-16 [1] CRAN (R 4.3.3)
+##  callr                  3.7.6      2024-03-25 [1] CRAN (R 4.3.3)
+##  cellranger             1.1.0      2016-07-27 [1] CRAN (R 4.3.3)
+##  circlize             * 0.4.16     2024-02-20 [1] CRAN (R 4.3.3)
+##  cli                    3.6.5      2025-04-23 [1] CRAN (R 4.3.3)
+##  clue                   0.3-66     2024-11-13 [1] CRAN (R 4.3.3)
+##  cluster                2.1.8.1    2025-03-12 [1] CRAN (R 4.3.3)
+##  codetools              0.2-20     2024-03-31 [1] CRAN (R 4.3.3)
+##  colorspace             2.1-1      2024-07-26 [1] CRAN (R 4.3.3)
+##  combinat               0.0-8      2012-10-29 [1] CRAN (R 4.3.3)
+##  ComplexHeatmap       * 2.18.0     2023-10-24 [1] Bioconductor
+##  cowplot                1.2.0      2025-07-07 [1] CRAN (R 4.3.3)
+##  crayon                 1.5.3      2024-06-20 [1] CRAN (R 4.3.3)
+##  data.table           * 1.17.8     2025-07-10 [1] CRAN (R 4.3.3)
+##  decontX              * 1.0.0      2023-10-24 [1] Bioconductor
+##  DelayedArray           0.28.0     2023-10-24 [1] Bioconductor
+##  DelayedMatrixStats     1.24.0     2023-10-24 [1] Bioconductor
+##  deldir                 2.0-4      2024-02-28 [1] CRAN (R 4.3.3)
+##  DEoptimR               1.1-4      2025-07-27 [1] CRAN (R 4.3.3)
+##  devtools               2.4.5      2022-10-11 [1] CRAN (R 4.3.3)
+##  digest                 0.6.37     2024-08-19 [1] CRAN (R 4.3.3)
+##  doParallel             1.0.17     2022-02-07 [1] CRAN (R 4.3.3)
+##  dotCall64              1.2        2024-10-04 [1] CRAN (R 4.3.3)
+##  dplyr                * 1.1.4      2023-11-17 [1] CRAN (R 4.3.3)
+##  dqrng                  0.3.2      2023-11-29 [1] CRAN (R 4.3.3)
+##  DropletUtils         * 1.22.0     2023-10-24 [1] Bioconductor
+##  edgeR                  4.0.16     2024-02-18 [1] Bioconductor 3.18 (R 4.3.3)
+##  ellipsis               0.3.2      2021-04-29 [1] CRAN (R 4.3.3)
+##  evaluate               1.0.5      2025-08-27 [1] CRAN (R 4.3.3)
+##  farver                 2.1.2      2024-05-13 [1] CRAN (R 4.3.3)
+##  fastDummies            1.7.5      2025-01-20 [1] CRAN (R 4.3.3)
+##  fastmap                1.2.0      2024-05-15 [1] CRAN (R 4.3.3)
+##  fitdistrplus           1.2-4      2025-07-03 [1] CRAN (R 4.3.3)
+##  forcats              * 1.0.0      2023-01-29 [1] CRAN (R 4.3.3)
+##  foreach                1.5.2      2022-02-02 [1] CRAN (R 4.3.3)
+##  fs                     1.6.6      2025-04-12 [1] CRAN (R 4.3.3)
+##  future                 1.67.0     2025-07-29 [1] CRAN (R 4.3.3)
+##  future.apply           1.20.0     2025-06-06 [1] CRAN (R 4.3.3)
+##  generics               0.1.4      2025-05-09 [1] CRAN (R 4.3.3)
+##  GenomeInfoDb         * 1.38.1     2023-11-08 [1] Bioconductor
+##  GenomeInfoDbData       1.2.11     2026-11-30 [1] Bioconductor
+##  GenomicRanges        * 1.54.1     2023-10-29 [1] Bioconductor
+##  GetoptLong             1.0.5      2020-12-15 [1] CRAN (R 4.3.3)
+##  getPass                0.2-4      2023-12-10 [1] CRAN (R 4.3.3)
+##  ggbeeswarm           * 0.7.2      2023-04-29 [1] CRAN (R 4.3.3)
+##  ggh4x                * 0.3.1      2025-05-30 [1] CRAN (R 4.3.3)
+##  ggplot2              * 3.5.2      2025-04-09 [1] CRAN (R 4.3.3)
+##  ggrepel              * 0.9.6      2024-09-07 [1] CRAN (R 4.3.3)
+##  ggridges               0.5.7      2025-08-27 [1] CRAN (R 4.3.3)
+##  git2r                  0.35.0     2024-10-20 [1] CRAN (R 4.3.3)
+##  GlobalOptions          0.1.2      2020-06-10 [1] CRAN (R 4.3.3)
+##  globals                0.18.0     2025-05-08 [1] CRAN (R 4.3.3)
+##  glue                   1.8.0      2024-09-30 [1] CRAN (R 4.3.3)
+##  goftest                1.2-3      2021-10-07 [1] CRAN (R 4.3.3)
+##  gridExtra            * 2.3        2017-09-09 [1] CRAN (R 4.3.3)
+##  gtable                 0.3.6      2024-10-25 [1] CRAN (R 4.3.3)
+##  HDF5Array              1.30.0     2023-10-24 [1] Bioconductor
+##  hms                    1.1.3      2023-03-21 [1] CRAN (R 4.3.3)
+##  htmltools              0.5.8.1    2024-04-04 [1] CRAN (R 4.3.3)
+##  htmlwidgets            1.6.4      2023-12-06 [1] CRAN (R 4.3.3)
+##  httpuv                 1.6.16     2025-04-16 [1] CRAN (R 4.3.3)
+##  httr                   1.4.7      2023-08-15 [1] CRAN (R 4.3.3)
+##  ica                    1.0-3      2022-07-08 [1] CRAN (R 4.3.3)
+##  igraph                 2.1.4      2025-01-23 [1] CRAN (R 4.3.3)
+##  inline                 0.3.21     2025-01-09 [1] CRAN (R 4.3.3)
+##  IRanges              * 2.36.0     2023-10-24 [1] Bioconductor
+##  irlba                  2.3.5.1    2022-10-03 [1] CRAN (R 4.3.3)
+##  iterators              1.0.14     2022-02-05 [1] CRAN (R 4.3.3)
+##  jquerylib              0.1.4      2021-04-26 [1] CRAN (R 4.3.3)
+##  jsonlite               2.0.0      2025-03-27 [1] CRAN (R 4.3.3)
+##  KernSmooth             2.23-26    2025-01-01 [1] CRAN (R 4.3.3)
+##  knitr                  1.50       2025-03-16 [1] CRAN (R 4.3.3)
+##  later                  1.4.4      2025-08-27 [1] CRAN (R 4.3.3)
+##  lattice                0.22-7     2025-04-02 [1] CRAN (R 4.3.3)
+##  lazyeval               0.2.2      2019-03-15 [1] CRAN (R 4.3.3)
+##  lifecycle              1.0.4      2023-11-07 [1] CRAN (R 4.3.3)
+##  limma                  3.58.1     2023-10-31 [1] Bioconductor
+##  listenv                0.9.1      2024-01-29 [1] CRAN (R 4.3.3)
+##  lmtest                 0.9-40     2022-03-21 [1] CRAN (R 4.3.3)
+##  locfit                 1.5-9.12   2025-03-05 [1] CRAN (R 4.3.3)
+##  loo                    2.8.0      2024-07-03 [1] CRAN (R 4.3.3)
+##  lubridate            * 1.9.4      2024-12-08 [1] CRAN (R 4.3.3)
+##  magrittr             * 2.0.3      2022-03-30 [1] CRAN (R 4.3.3)
+##  MASS                   7.3-60.0.1 2024-01-13 [1] CRAN (R 4.3.3)
+##  Matrix               * 1.6-5      2024-01-11 [1] CRAN (R 4.3.3)
+##  MatrixGenerics       * 1.14.0     2023-10-24 [1] Bioconductor
+##  matrixStats          * 1.5.0      2025-01-07 [1] CRAN (R 4.3.3)
+##  MCMCprecision          0.4.2      2025-07-22 [1] CRAN (R 4.3.3)
+##  memoise                2.0.1      2021-11-26 [1] CRAN (R 4.3.3)
+##  mime                   0.13       2025-03-17 [1] CRAN (R 4.3.3)
+##  miniUI                 0.1.2      2025-04-17 [1] CRAN (R 4.3.3)
+##  nlme                   3.1-168    2025-03-31 [1] CRAN (R 4.3.3)
+##  parallelly             1.45.1     2025-07-24 [1] CRAN (R 4.3.3)
+##  patchwork            * 1.3.2      2025-08-25 [1] CRAN (R 4.3.3)
+##  pbapply                1.7-4      2025-07-20 [1] CRAN (R 4.3.3)
+##  pillar                 1.11.0     2025-07-04 [1] CRAN (R 4.3.3)
+##  pkgbuild               1.4.8      2025-05-26 [1] CRAN (R 4.3.3)
+##  pkgconfig              2.0.3      2019-09-22 [1] CRAN (R 4.3.3)
+##  pkgload                1.4.0      2024-06-28 [1] CRAN (R 4.3.3)
+##  plotly                 4.11.0     2025-06-19 [1] CRAN (R 4.3.3)
+##  plyr                   1.8.9      2023-10-02 [1] CRAN (R 4.3.3)
+##  png                    0.1-8      2022-11-29 [1] CRAN (R 4.3.3)
+##  polyclip               1.10-7     2024-07-23 [1] CRAN (R 4.3.3)
+##  processx               3.8.6      2025-02-21 [1] CRAN (R 4.3.3)
+##  profvis                0.4.0      2024-09-20 [1] CRAN (R 4.3.3)
+##  progressr              0.15.1     2024-11-22 [1] CRAN (R 4.3.3)
+##  promises               1.3.3      2025-05-29 [1] CRAN (R 4.3.3)
+##  ps                     1.9.1      2025-04-12 [1] CRAN (R 4.3.3)
+##  purrr                * 1.1.0      2025-07-10 [1] CRAN (R 4.3.3)
+##  QuickJSR               1.8.0      2025-06-09 [1] CRAN (R 4.3.3)
+##  R.methodsS3            1.8.2      2022-06-13 [1] CRAN (R 4.3.3)
+##  R.oo                   1.27.1     2025-05-02 [1] CRAN (R 4.3.3)
+##  R.utils                2.13.0     2025-02-24 [1] CRAN (R 4.3.3)
+##  R6                     2.6.1      2025-02-15 [1] CRAN (R 4.3.3)
+##  RANN                   2.6.2      2024-08-25 [1] CRAN (R 4.3.3)
+##  RColorBrewer         * 1.1-3      2022-04-03 [1] CRAN (R 4.3.3)
+##  Rcpp                 * 1.1.0      2025-07-02 [1] CRAN (R 4.3.3)
+##  RcppAnnoy              0.0.22     2024-01-23 [1] CRAN (R 4.3.3)
+##  RcppHNSW               0.6.0      2024-02-04 [1] CRAN (R 4.3.3)
+##  RcppParallel         * 5.1.9      2024-08-19 [1] CRAN (R 4.3.3)
+##  RcppZiggurat         * 0.1.8      2025-03-30 [1] CRAN (R 4.3.3)
+##  RCurl                  1.98-1.17  2025-03-22 [1] CRAN (R 4.3.3)
+##  readr                * 2.1.5      2024-01-10 [1] CRAN (R 4.3.3)
+##  readxl               * 1.4.5      2025-03-07 [1] CRAN (R 4.3.3)
+##  registry               0.5-1      2019-03-05 [1] CRAN (R 4.3.3)
+##  remotes                2.5.0      2024-03-17 [1] CRAN (R 4.3.3)
+##  reshape2               1.4.4      2020-04-09 [1] CRAN (R 4.3.3)
+##  reticulate             1.43.0     2025-07-21 [1] CRAN (R 4.3.3)
+##  Rfast                * 2.1.0      2023-11-09 [1] CRAN (R 4.3.3)
+##  rhdf5                * 2.46.1     2023-11-29 [1] Bioconductor 3.18 (R 4.3.3)
+##  rhdf5filters           1.14.1     2023-11-06 [1] Bioconductor
+##  Rhdf5lib               1.24.0     2023-10-24 [1] Bioconductor
+##  rjson                  0.2.23     2024-09-16 [1] CRAN (R 4.3.3)
+##  rlang                  1.1.6      2025-04-11 [1] CRAN (R 4.3.3)
+##  rmarkdown              2.29       2024-11-04 [1] CRAN (R 4.3.3)
+##  rmdformats             1.0.4      2022-05-17 [1] CRAN (R 4.3.3)
+##  robustbase           * 0.99-6     2025-09-04 [1] CRAN (R 4.3.3)
+##  ROCR                   1.0-11     2020-05-02 [1] CRAN (R 4.3.3)
+##  rprojroot              2.1.1      2025-08-26 [1] CRAN (R 4.3.3)
+##  RSpectra               0.16-2     2024-07-18 [1] CRAN (R 4.3.3)
+##  rstan                  2.32.7     2025-03-10 [1] CRAN (R 4.3.3)
+##  rstantools             2.5.0      2025-09-01 [1] CRAN (R 4.3.3)
+##  rstudioapi             0.17.1     2024-10-22 [1] CRAN (R 4.3.3)
+##  Rtsne                  0.17       2023-12-07 [1] CRAN (R 4.3.3)
+##  S4Arrays               1.2.0      2023-10-24 [1] Bioconductor
+##  S4Vectors            * 0.40.2     2023-11-23 [1] Bioconductor 3.18 (R 4.3.3)
+##  sass                   0.4.10     2025-04-11 [1] CRAN (R 4.3.3)
+##  scales               * 1.4.0      2025-04-24 [1] CRAN (R 4.3.3)
+##  scattermore            1.2        2023-06-12 [1] CRAN (R 4.3.3)
+##  sctransform            0.4.2      2025-04-30 [1] CRAN (R 4.3.3)
+##  scuttle                1.12.0     2023-10-24 [1] Bioconductor
+##  seriation            * 1.5.8      2025-08-20 [1] CRAN (R 4.3.3)
+##  sessioninfo            1.2.3      2025-02-05 [1] CRAN (R 4.3.3)
+##  Seurat                 5.3.0      2025-04-23 [1] CRAN (R 4.3.3)
+##  SeuratObject           5.2.0      2025-08-27 [1] CRAN (R 4.3.3)
+##  shape                  1.4.6.1    2024-02-23 [1] CRAN (R 4.3.3)
+##  shiny                  1.11.1     2025-07-03 [1] CRAN (R 4.3.3)
+##  SingleCellExperiment * 1.24.0     2023-10-24 [1] Bioconductor
+##  sp                     2.2-0      2025-02-01 [1] CRAN (R 4.3.3)
+##  spam                   2.11-1     2025-01-20 [1] CRAN (R 4.3.3)
+##  SparseArray            1.2.2      2023-11-07 [1] Bioconductor
+##  sparseMatrixStats      1.14.0     2023-10-24 [1] Bioconductor
+##  spatstat.data          3.1-8      2025-08-18 [1] CRAN (R 4.3.3)
+##  spatstat.explore       3.5-2      2025-07-22 [1] CRAN (R 4.3.3)
+##  spatstat.geom          3.5-0      2025-07-20 [1] CRAN (R 4.3.3)
+##  spatstat.random        3.4-1      2025-05-20 [1] CRAN (R 4.3.3)
+##  spatstat.sparse        3.1-0      2024-06-21 [1] CRAN (R 4.3.3)
+##  spatstat.univar        3.1-4      2025-07-13 [1] CRAN (R 4.3.3)
+##  spatstat.utils         3.1-5      2025-07-17 [1] CRAN (R 4.3.3)
+##  StanHeaders            2.32.10    2024-07-15 [1] CRAN (R 4.3.3)
+##  statmod                1.5.0      2023-01-06 [1] CRAN (R 4.3.3)
+##  strex                * 2.0.1      2024-10-03 [1] CRAN (R 4.3.3)
+##  stringi                1.8.7      2025-03-27 [1] CRAN (R 4.3.3)
+##  stringr              * 1.5.2      2025-09-08 [1] CRAN (R 4.3.3)
+##  SummarizedExperiment * 1.32.0     2023-10-24 [1] Bioconductor
+##  survival               3.8-3      2024-12-17 [1] CRAN (R 4.3.3)
+##  tensor                 1.5.1      2025-06-17 [1] CRAN (R 4.3.3)
+##  testit               * 0.13       2021-04-14 [1] CRAN (R 4.3.3)
+##  tibble               * 3.3.0      2025-06-08 [1] CRAN (R 4.3.3)
+##  tidyr                * 1.3.1      2024-01-24 [1] CRAN (R 4.3.3)
+##  tidyselect             1.2.1      2024-03-11 [1] CRAN (R 4.3.3)
+##  tidyverse            * 2.0.0      2023-02-22 [1] CRAN (R 4.3.3)
+##  timechange             0.3.0      2024-01-18 [1] CRAN (R 4.3.3)
+##  TSP                    1.2-5      2025-05-27 [1] CRAN (R 4.3.3)
+##  tzdb                   0.5.0      2025-03-15 [1] CRAN (R 4.3.3)
+##  urlchecker             1.0.1      2021-11-30 [1] CRAN (R 4.3.3)
+##  usethis                3.2.1      2025-09-06 [1] CRAN (R 4.3.3)
+##  uwot                   0.2.3      2025-02-24 [1] CRAN (R 4.3.3)
+##  vctrs                  0.6.5      2023-12-01 [1] CRAN (R 4.3.3)
+##  vipor                  0.4.7      2023-12-18 [1] CRAN (R 4.3.3)
+##  viridis              * 0.6.5      2024-01-29 [1] CRAN (R 4.3.3)
+##  viridisLite          * 0.4.2      2023-05-02 [1] CRAN (R 4.3.3)
+##  whisker                0.4.1      2022-12-05 [1] CRAN (R 4.3.3)
+##  withr                  3.0.2      2024-10-28 [1] CRAN (R 4.3.3)
+##  workflowr            * 1.7.2      2025-08-18 [1] CRAN (R 4.3.3)
+##  xfun                   0.53       2025-08-19 [1] CRAN (R 4.3.3)
+##  xtable                 1.8-4      2019-04-21 [1] CRAN (R 4.3.3)
+##  XVector                0.42.0     2023-10-24 [1] Bioconductor
+##  yaml                 * 2.3.10     2024-07-26 [1] CRAN (R 4.3.3)
+##  zlibbioc               1.48.0     2023-10-24 [1] Bioconductor
+##  zoo                    1.8-14     2025-04-10 [1] CRAN (R 4.3.3)
 ## 
-##  [1] /home/macnairw/R/x86_64-conda-linux-gnu-library/4.3
-##  [2] /home/macnairw/packages/scprocess/.snakemake/conda/fd31be42acf0c42e462db0f4d9adae50_/lib/R/library
+##  [1] /projects/site/pred/neurogenomics/users/kodermam/scprocess/.snakemake/conda/374cdcb04928e496674b276089e39a1f_/lib/R/library
 ##  * ── Packages attached to the search path.
 ## 
 ## ──────────────────────────────────────────────────────────────────────────────</code></pre>

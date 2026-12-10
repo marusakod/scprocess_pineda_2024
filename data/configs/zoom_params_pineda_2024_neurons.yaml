@@ -1,0 +1,6 @@
+zoom:
+  name:          neurons
+  labels_source: scprocess
+  model:         human_cns
+  sel_labels:    [Neuron]
+  labels_col:    coarse_predicted_label_agg

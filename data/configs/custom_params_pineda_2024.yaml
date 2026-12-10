@@ -1,0 +1,6 @@
+sample_id:
+  SRR27882190:
+    ambient:
+      cb_expected_cells:           4197
+      cb_total_droplets_included: 85000
+      cb_low_count_threshold:        50

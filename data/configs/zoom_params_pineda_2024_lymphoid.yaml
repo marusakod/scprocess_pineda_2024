@@ -1,0 +1,6 @@
+zoom:
+  name:          lymphoid
+  labels_source: scprocess
+  model:         human_cns
+  sel_labels:    [Leukocyte]
+  labels_col:    predicted_label_agg

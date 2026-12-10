@@ -1,0 +1,6 @@
+zoom:
+  name:          astrocytes
+  labels_source: scprocess
+  model:         human_cns
+  sel_labels:    [Astroglia]
+  labels_col:    coarse_predicted_label_agg
